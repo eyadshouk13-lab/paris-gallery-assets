@@ -1377,6 +1377,9 @@ function searchBox(){
   box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="ابحث عن ستائر أو قماش..." aria-label="بحث" autocomplete="off"><div class="pgs-dd"></div>';
   var tn=h.querySelector('.top-navbar .inner,.top-navbar');
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor);else if(tn)tn.appendChild(box);else return false;
+  wireSearch(box);return true;
+}
+function wireSearch(box){
   var inp=box.querySelector('input'),dd=box.querySelector('.pgs-dd');
   function render(q){
     q=(q||'').trim();var out='';
@@ -1399,6 +1402,24 @@ function searchBox(){
     else if(c){doSearch('all',c.dataset.sq)}
   });
   document.addEventListener('click',function(e){if(!box.contains(e.target))dd.classList.remove('on')});
+}
+
+/* بحث منبثق من أيقونة الهيدر: يشتغل حتى لو الشريط العلوي انطوى بعد التمرير */
+var POPCSS=".pgs-pop{position:fixed;top:68px;left:50%;transform:translateX(-50%);width:min(560px,calc(100vw - 20px));z-index:310;display:none;direction:rtl}.pgs-pop.on{display:block}.pgs-pop .pgs{max-width:none;margin:0}.pgs-pop .pgs input{height:48px}.pgs-pop .pgs-dd{position:static;margin-top:8px;max-height:60vh;overflow:auto}";
+function searchPop(){
+  var u=document.querySelector('.store-header .pgu');if(!u)return false;if(document.querySelector('.pgs-pop'))return true;
+  if(!document.getElementById('pgpop-css')){var c=document.createElement('style');c.id='pgpop-css';c.textContent=POPCSS;document.head.appendChild(c)}
+  var btn=document.createElement('button');btn.type='button';btn.className='pgu-b';btn.setAttribute('aria-label','بحث');
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+  u.insertBefore(btn,u.firstChild);
+  var pop=document.createElement('div');pop.className='pgs-pop';
+  var box=document.createElement('div');box.className='pgs';
+  box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="ابحث عن ستائر أو قماش..." aria-label="بحث" autocomplete="off"><div class="pgs-dd"></div>';
+  pop.appendChild(box);document.body.appendChild(pop);wireSearch(box);
+  btn.addEventListener('click',function(e){e.stopPropagation();var on=pop.classList.toggle('on');if(on){var i=box.querySelector('input');i.focus();i.dispatchEvent(new Event('focus'))}});
+  document.addEventListener('click',function(e){if(!pop.contains(e.target)&&!btn.contains(e.target))pop.classList.remove('on')});
+  pop.addEventListener('click',function(e){if(e.target.closest('[data-sc],[data-sm],[data-sq]'))setTimeout(function(){pop.classList.remove('on')},50)});
+  window.addEventListener('scroll',function(){pop.classList.remove('on')},{passive:true});
   return true;
 }
 
@@ -1775,6 +1796,7 @@ kickerText();
 (function pi(n){if(pgpInit())return;if(n<80)setTimeout(function(){pi(n+1)},150)})(0);(function ph(n){if(pgpHeader())return;if(n<80)setTimeout(function(){ph(n+1)},150)})(0);setInterval(pgHearts,1200);
 (function pt(n){if(placeTrust())return;if(n<80)setTimeout(function(){pt(n+1)},150)})(0);
 toTop();(function sr(n){if(socialRow())return;if(n<80)setTimeout(function(){sr(n+1)},150)})(0);
+(function sp(n){if(searchPop())return;if(n<80)setTimeout(function(){sp(n+1)},150)})(0);
 
 /* =====================================================================
    حركات المتجر — كلها مرتبطة بالمنتج (ستارة، قماش، موديل) وخفيفة:
