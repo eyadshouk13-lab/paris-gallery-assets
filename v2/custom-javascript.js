@@ -1800,7 +1800,7 @@ kickerText();
 toTop();(function sr(n){if(socialRow())return;if(n<80)setTimeout(function(){sr(n+1)},150)})(0);
 (function sp(n){if(searchPop())return;if(n<80)setTimeout(function(){sp(n+1)},150)})(0);
 /* جاهزية الرئيسية: لين تكتمل الأقسام نبقي الصفحة مخفية بـCSS مخصص (يمنع قفزة التخطيط)، وبعدها نكشفها مرة وحدة */
-(function rdy(n){var ok=document.getElementById('pg-faq')&&document.querySelector('.pgft')&&document.querySelector('.pgac')&&document.getElementById('pg-trust');if(ok||n>=40){setTimeout(function(){document.body.classList.add('pgk-ready')},60);return}setTimeout(function(){rdy(n+1)},100)})(0);
+(function rdy(n){var ok=document.getElementById('pg-faq')&&document.querySelector('.pgft')&&document.querySelector('.pgac')&&document.getElementById('pg-trust');if((ok&&performance.now()>1500)||n>=45){setTimeout(function(){document.body.classList.add('pgk-ready')},60);return}setTimeout(function(){rdy(n+1)},100)})(0);
 
 /* =====================================================================
    حركات المتجر — كلها مرتبطة بالمنتج (ستارة، قماش، موديل) وخفيفة:
