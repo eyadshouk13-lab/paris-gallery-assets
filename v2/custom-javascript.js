@@ -1031,7 +1031,7 @@ function placeTrust(){
   var t=document.querySelector('.pgt'),c=document.getElementById('pg-catalog');
   if(!t||!c)return false;
   if(t.closest('#pg-trust'))return true;
-  var sec=document.createElement('section');sec.className='pg-sec';sec.id='pg-trust';sec.style.cssText='padding:34px 0 0';
+  var sec=document.createElement('section');sec.className='pg-sec';sec.id='pg-trust';sec.style.cssText='padding:0;margin-top:-26px;position:relative;z-index:2';
   var w=document.createElement('div');w.className='pg-wrap';sec.appendChild(w);
   c.parentNode.insertBefore(sec,c);w.appendChild(t);
   return true;
@@ -1258,6 +1258,8 @@ var POLCSS=""
 +"html body h1,html body h2,html body h3{text-wrap:balance}"
 +"html body #mobile-menu,html body #mobile-menu *{color:#CFC2A4!important}"
 +"html body .store-header .s-cart-summary-total,html body .store-header .s-cart-summary-content,html body .store-header .s-cart-summary-content *{color:#F6EBD3!important}"
++"html body #pg-trust .pgt{outline:0!important;border:0!important;background:transparent!important;padding:0!important}html body #pg-trust .pgt>*{outline:0}"
++"html body #pg-how{padding-bottom:30px!important}"
 +"html body p,html body li{text-wrap:pretty}";
 function polish(){if(document.getElementById('pgpl-css'))return true;var s=document.createElement('style');s.id='pgpl-css';s.textContent=POLCSS;document.head.appendChild(s);[900,2600].forEach(function(t){setTimeout(function(){document.head.appendChild(s)},t)});return true}
 
