@@ -220,7 +220,7 @@ function body(){
     h+='<div class="pgd-opts">'+INSTALL.map(function(i){return opt(i.v,i.v,i.d,pic('install:'+i.v,room({mount:i.k,mode:'open',col:c0,q:i.k==='none'})),w.install===i.v)}).join('')+'</div>';
   }
   if(cur==='head'){
-    var hc=colHex(w.layers[0].type,w.layers[0].color),list=(HEAD[w.install]||HEAD['غير متأكد']).concat(['غير متأكد']);
+    var hc=colHex(w.layers[0].type,w.layers[0].color),list=(HEAD[w.install]||HEAD['غير متأكد']);
     h+=note('شكل التفصيل يتغير حسب طريقة التركيب اللي اخترتها ('+esc(w.install)+').');
     h+='<div class="pgd-opts">'+list.map(function(x){return opt(x,x,HEAD_D[x],pic('head:'+x,headPic(HEAD_K[x],hc==='#FFFFFF'?'#EFE7DA':hc)),w.head===x)}).join('')+'</div>';
   }
@@ -1702,9 +1702,9 @@ var STEPCSS=""
        +'<div class="pgm-m"><h4><i>1</i>على قد الحيطة</h4><ul><li><b>العرض:</b> من بداية الحيطة لين نهايتها.</li><li><b>الارتفاع:</b> من الأرض لين السقف أو أعلى نقطة في السقف.</li></ul></div>'
        +'<div class="pgm-m"><h4><i>2</i>على قد الشباك</h4><ul><li><b>العرض:</b> قِس عرض الشباك، وبعدين أضف <em>20 سم يمين + 20 سم شمال</em>.</li><li><b>الارتفاع:</b> من الأرض لين السقف أو أعلى نقطة في السقف.</li></ul></div></div>'
        +'<div class="pgm-note">اكتب المقاسات بالسنتيمتر (سم). استخدم متر حديد، وإذا فيه بروز أو مكيف اكتبه في الملاحظات.</div></div>';
-      h=h.replace(/<div class="pgd-dia">.*?<\/div>(?=<div><div class="pgd-f one">)/s,'');
       h=h.replace(/<div class="pgd-howto">.*?<\/div>/s,'');
-      h=h.replace('<div class="pgd-meas">',guide+'<div class="pgd-meas" style="display:block">');
+      /* الترتيب: صورة الشباك ← العرض والارتفاع ← طريقة أخذ المقاسات (آخر شي) */
+      var k2=h.lastIndexOf('</div></div>');h=h.slice(0,k2)+'</div></div>'+guide+h.slice(k2+'</div></div>'.length);
     }
     if(cur==='info'){
       /* شيل الخريطة */
