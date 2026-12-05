@@ -1826,6 +1826,8 @@ function heroPhoto(){
 var SEW=[{v:'شريط',p:20,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/tape.jpg'},{v:'حلقات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/rings.jpg'},{v:'كالونات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/pleat.jpg'},{v:'ويفي',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/wave.jpg'}];
 /* المجرى: ويفي بدل كالونات (سعر ويفي 15 مؤقت — تأكد من الرقم) */
 function sewOpts(w){var x=w&&w.install==='مجرى'?'كالونات':'ويفي';return SEW.filter(function(s){return s.v!==x})}
+/* اختيار قديم ما يناسب المجرى/الماصورة يتحول لبديله */
+function sewFix(w){var m=w&&w.install==='مجرى'?{'كالونات':'ويفي'}:{'ويفي':'كالونات'};(w&&w.layers||[]).forEach(function(l){if(m[l.sew])l.sew=m[l.sew]});if(w&&m[w.head])w.head=m[w.head]}
 var FULL=2.5; /* كمية القماش = عرض الجدار × 2.5 (للكسرات) */
 function sewP(v){var s=SEW.filter(function(x){return x.v===v})[0];return s?s.p:0}
 function priceTxt(t,m){var p=PRICE_M[t+'|'+m];return p?p+' ر.س / المتر':'السعر عند الطلب'}
@@ -1895,6 +1897,7 @@ var PRCSS=""
   var _b2=body;body=function(){var h=_b2();if(cur==='review')h=h.replace('<div class="pgd-amt">',cartHTML()+'<div class="pgd-amt">');return h};
   var _s=side;side=function(){_s();var el=root&&root.querySelector('.pgd-side');if(el&&cur!=='review')el.insertAdjacentHTML('beforeend',cartHTML())};
   /* نص الطلب (واتساب/ملاحظة السلة) فيه الأسعار */
+  var _rs=render;render=function(){(S.win||[]).forEach(sewFix);return _rs.apply(this,arguments)};
   var _wr=winRows;winRows=function(w){var r=_wr(w);w.layers.forEach(function(l,j){if(l.sew)r.push(['خياطة الطبقة '+(j+1),l.sew+' ('+sewP(l.sew)+' ر.س/م)'])});return r};
   var _t=text;text=function(){var t=_t(),it=cartItems();if(!it.length)return t;var tot=0;
     t+='\n\nعناصر السلة:\n'+it.map(function(x){tot+=x.q*x.p;return '- '+x.n+' ('+x.t+'): '+(x.q||'؟')+' م × '+(x.p||'؟')+' = '+(x.q&&x.p?money(x.q*x.p):'—')}).join('\n')+'\nالإجمالي: '+money(Math.ceil(tot));return t};
