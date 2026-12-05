@@ -538,7 +538,7 @@ function hMobile(){
    +'<div class="l">'+navLinks()+'<a class="ord" href="?page=orders" data-pp="orders"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>طلباتي</a></div>'
    +'<div class="b"><a class="g" href="'+BTN_DESIGN.h+'">'+BTN_DESIGN.t+'</a><a href="'+BTN_VISIT.h+'">'+BTN_VISIT.t+'</a></div>';
   c.appendChild(d);
-  d.addEventListener('click',function(e){if(e.target.closest('[data-pgn],.x'))closeMM()},true);
+  d.addEventListener('click',function(e){if(e.target.closest('[data-pgn],.x,.b a,a.ord'))closeMM()},true);
 }
 function header(){
   var brand=document.querySelector('.store-header a.navbar-brand'),user=document.querySelector('.store-header salla-user-menu');
@@ -2217,6 +2217,18 @@ var SCCSS=""
   window.addEventListener('pageshow',function(){pgCartLoad()});
   (function ev(n){var c=window.salla&&salla.cart&&salla.cart.event;if(!c){if(n<80)setTimeout(function(){ev(n+1)},150);return}
     ['onItemAdded','onItemUpdated','onItemDeleted'].forEach(function(k){if(c[k])c[k](function(){pgCartLoad()})});pgCartLoad()})(0);
+})();
+
+/* شكل موحّد للأزرار الرئيسية (مثل «صمّم ستارتك» في قائمة الجوال): حبّة معبّأة بتدرّج قرفة */
+(function(){
+  var sel='html body .pgc .pgc-grid .pgc-c .pgc-btn,html body .pg-hero.pg-hero .pgr-cta a.g';
+  var hov=sel.split(',').map(function(s){return s+':hover'}).join(',');
+  var s=document.createElement('style');s.id='pgbtn-css';
+  s.textContent=sel+'{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;border-radius:999px!important;border:0!important;background:linear-gradient(180deg,#B0743F,#A0643A)!important;color:#FFFFFF!important;font-weight:800!important;font-size:15.5px!important;text-decoration:none!important}'
+   +hov+'{filter:brightness(1.07);color:#FFFFFF!important}'
+   +'html body .pgc .pgc-grid .pgc-c .pgc-btn{width:100%;padding:8px 10px}'
+   +'html body .pg-hero.pg-hero .pgr-cta a.o{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;border-radius:999px;font-weight:800}';
+  document.head.appendChild(s);
 })();
 
 (function cw2(n){var a=home2(),b=catInit();if(a&&b)return;if(n<100)setTimeout(function(){cw2(n+1)},150)})(0);
