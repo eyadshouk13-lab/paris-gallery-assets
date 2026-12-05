@@ -621,8 +621,10 @@ function visuals(){
 }
 /* ===== الواجهة على شكل الصورة + ربط الموديلات بالمنتجات ===== */
 var PRODS={'بلاك أوت|001':[1266736163,'ستارة بلاك آوت 001'],'بلاك أوت|002':[1092041006,'ستارة بلاك آوت 002'],'بلاك أوت|8670':[318527535,'ستارة بلاك آوت 8670'],'شفافة|كتان 1100':[876012340,'ستارة كتان 1100'],'شفافة|شيفون 004':[1408770358,'ستارة شيفون 004'],'لنن|003':[1826187048,'ستارة لنن 003'],'لنن|300':[1051166249,'ستارة لنن 300'],'لنن|1300':[143435050,'ستارة لنن 1300']};
-var PPRICE=59;
-function priceTxt(t,m){return PRODS[t+'|'+m]?PPRICE+' ر.س / المتر':'تفصيل على مقاس شبابيكك'}
+/* سعر المتر لكل موديل (من ورقة الأسعار) — المصدر الوحيد للأسعار */
+var PRICE_M={'بلاك أوت|001':30,'بلاك أوت|002':30,'بلاك أوت|8670':30,
+             'شفافة|شيفون 004':20,'شفافة|كتان 1100':20,
+             'لنن|1300':25,'لنن|003':25};
 function prodLink(t,m){return ''}
 var HCSS="html body .pg-hero.pgx-ph{background:radial-gradient(ellipse 60% 70% at 50% 38%,#FFFFFF 0,#FCF9F2 45%,#EEE4D0 100%)!important}"
 +".pgx-win2{position:absolute;left:24%;right:24%;top:30px;bottom:9%;z-index:0;background:linear-gradient(180deg,#FFFFFF,#F2F7FA 55%,#FBF8F1);box-shadow:0 0 90px 30px rgba(255,255,255,.9)}"
@@ -973,7 +975,7 @@ function modelsGrid(){
   var cards=[];Object.keys(MODELS).forEach(function(t){MODELS[t].forEach(function(m,i){
     cards.push('<a class="pgmd-c" href="?design=color" data-dm="'+esc(t+'|'+m)+'"><div class="pgmd-im">'+mphoto(t,i)+'<span class="pgmd-ok">متوفر</span></div>'
      +'<div class="pgmd-b"><span class="pgmd-t">'+esc(t)+'</span><span class="pgmd-n">'+esc(m)+'</span>'
-     +'<span class="pgmd-p">'+(PRODS[t+'|'+m]?'من <b>'+PPRICE+'</b> ر.س / المتر':'تفصيل على مقاسك')+'</span></div></a>')})});
+     +'<span class="pgmd-p">'+(PRICE_M[t+'|'+m]?'<b>'+PRICE_M[t+'|'+m]+'</b> ر.س / المتر':'السعر عند الطلب')+'</span></div></a>')})});
   types.insertAdjacentHTML('afterend','<div class="pgmd"><div class="pgmd-h"><span>تشكيلتنا</span><h3>موديلاتنا المميزة</h3></div>'
    +'<div class="pgmd-g">'+cards.join('')+'</div>'
    +'<div class="pgmd-more"><a href="?page=catalog" data-pgn="catalog-page">عرض الكتالوج بالكامل <span aria-hidden="true">←</span></a></div></div>');
@@ -1820,9 +1822,6 @@ function heroPhoto(){
    - بعد التركيب: خطوة «شكل خياطة الستارة» فيها بطاقة لكل طبقة
    - المراجعة والملخص: عناصر السلة (القماش + التفصيل) والمجموع
    ===================================================================== */
-var PRICE_M={'بلاك أوت|001':30,'بلاك أوت|002':30,'بلاك أوت|8670':30,
-             'شفافة|شيفون 004':20,'شفافة|كتان 1100':20,
-             'لنن|1300':25,'لنن|003':25};
 /* تفصيل لكل متر — شريط 20 من الورقة؛ الحلقات والكالونات 15 (تأكد من الرقم) */
 var SEW=[{v:'شريط',p:20,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/tape.jpg'},{v:'حلقات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/rings.jpg'},{v:'كالونات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/pleat.jpg'}];
 var FULL=2.5; /* كمية القماش = عرض الجدار × 2.5 (للكسرات) */
