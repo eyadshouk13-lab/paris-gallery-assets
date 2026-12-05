@@ -1372,15 +1372,21 @@ function doSearch(cat,q){
   var d=document.querySelector('.pgs-dd');if(d)d.classList.remove('on');
 }
 function searchBox(){
-  var h=document.querySelector('.store-header');if(!h)return false;if(h.querySelector('.pgs'))return true;
-  var anchor=h.querySelector('.s-search-placeholder-wrapper')||h.querySelector('salla-search');
+  var h=document.querySelector('.store-header');if(!h)return false;
+  var ex=h.querySelector('.pgs');if(ex){unhide(ex);return true}
+  /* المربع لازم يكون خارج salla-search (مخفي)، وإلا يطلع الشريط فاضي */
+  var anchor=h.querySelector('salla-search')||h.querySelector('.s-search-placeholder-wrapper');
   if(!document.getElementById('pgsr-css')){var c=document.createElement('style');c.id='pgsr-css';c.textContent=SRCSS;document.head.appendChild(c)}
   var box=document.createElement('div');box.className='pgs';
   box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" placeholder="ابحث عن ستائر أو قماش..." aria-label="بحث" autocomplete="off"><div class="pgs-dd"></div>';
   var tn=h.querySelector('.top-navbar .inner,.top-navbar');
   if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(box,anchor);else if(tn)tn.appendChild(box);else return false;
-  wireSearch(box);return true;
+  wireSearch(box);unhide(box);
+  /* سلة تعيد بناء الهيدر أحياناً بعد التحميل: نعيد الفحص */
+  [800,2500,6000].forEach(function(t){setTimeout(function(){unhide(box)},t)});
+  return true;
 }
+function unhide(box){var s=box.closest('salla-search,.s-search-placeholder-wrapper');if(s&&s.parentNode)s.parentNode.insertBefore(box,s)}
 function wireSearch(box){
   var inp=box.querySelector('input'),dd=box.querySelector('.pgs-dd');
   function render(q){
