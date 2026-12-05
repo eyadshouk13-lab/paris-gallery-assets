@@ -1823,7 +1823,9 @@ function heroPhoto(){
    - المراجعة والملخص: عناصر السلة (القماش + التفصيل) والمجموع
    ===================================================================== */
 /* تفصيل لكل متر — شريط 20 من الورقة؛ الحلقات والكالونات 15 (تأكد من الرقم) */
-var SEW=[{v:'شريط',p:20,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/tape.jpg'},{v:'حلقات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/rings.jpg'},{v:'كالونات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/pleat.jpg'}];
+var SEW=[{v:'شريط',p:20,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/tape.jpg'},{v:'حلقات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/rings.jpg'},{v:'كالونات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/pleat.jpg'},{v:'ويفي',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/wave.jpg'}];
+/* المجرى: ويفي بدل كالونات (سعر ويفي 15 مؤقت — تأكد من الرقم) */
+function sewOpts(w){var x=w&&w.install==='مجرى'?'كالونات':'ويفي';return SEW.filter(function(s){return s.v!==x})}
 var FULL=2.5; /* كمية القماش = عرض الجدار × 2.5 (للكسرات) */
 function sewP(v){var s=SEW.filter(function(x){return x.v===v})[0];return s?s.p:0}
 function priceTxt(t,m){var p=PRICE_M[t+'|'+m];return p?p+' ر.س / المتر':'السعر عند الطلب'}
@@ -1869,7 +1871,7 @@ var PRCSS=""
   ST.sew={ph:1,t:'شكل خياطة الستارة',s:'اختر ستايل الخياطة لكل طبقة من الستارة'};
   if(typeof PGD_ORDER!=='undefined'){var i=PGD_ORDER.indexOf('head');if(i>-1)PGD_ORDER.splice(i,1,'sew')}
   var _v=valid;valid=function(k){
-    if(k==='sew'){var w=cw(),bad=w.layers.filter(function(l){return l.type&&!l.sew})[0];return bad?'اختر شكل الخياطة لكل طبقة':''}
+    if(k==='sew'){var w=cw(),ok=sewOpts(w).map(function(x){return x.v}),bad=w.layers.filter(function(l){return l.type&&ok.indexOf(l.sew)<0})[0];return bad?'اختر شكل الخياطة لكل طبقة':''}
     return _v(k)};
   var _n=next;next=function(){
     if(cur==='install'){var m=valid(cur);if(m){err(m);return}return go('sew')}
@@ -1881,7 +1883,7 @@ var PRCSS=""
     return '<div class="pgk-sewl">'+w.layers.map(function(l,i){if(!l.type)return '';
       var im=(typeof IMG!=='undefined'&&IMG['model:'+l.type+':'+l.model])||'';
       return '<div class="pgk-ly"><div class="ph">'+(im?'<img src="'+esc(im)+'" alt="">':'')+'</div><div><h3>الطبقة '+(i+1)+': '+esc(l.type)+' · '+esc(l.model)+'</h3><small>'+esc(l.color||'')+' · '+priceTxt(l.type,l.model)+'</small>'
-       +'<h5>شكل خياطة الستارة: <i>*</i></h5><div class="pgk-so">'+SEW.map(function(x){return '<button type="button" data-sew="'+i+'|'+x.v+'"'+(l.sew===x.v?' class="sel"':'')+'><img src="'+x.img+'" alt=""><b>'+x.v+'</b><span>('+x.p+' ر.س / متر)</span></button>'}).join('')+'</div></div></div>'}).join('')
+       +'<h5>شكل خياطة الستارة: <i>*</i></h5><div class="pgk-so">'+sewOpts(w).map(function(x){return '<button type="button" data-sew="'+i+'|'+x.v+'"'+(l.sew===x.v?' class="sel"':'')+'><img src="'+x.img+'" alt=""><b>'+x.v+'</b><span>('+x.p+' ر.س / متر)</span></button>'}).join('')+'</div></div></div>'}).join('')
      +'</div><p class="pgd-hint" style="text-align:center">يرجى اختيار ستايل لكل طبقة من الستارة.</p>';
   };
   /* أزرار الخياطة */
