@@ -2043,6 +2043,15 @@ function extras(){return S.win.some(function(w){return designed(w)&&(w.install==
     window.open(wa,'_blank');
     root.querySelector('.pgd-card').innerHTML='<div class="pgd-done"><h2>تم تجهيز طلبك</h2><p>كمّل الإرسال في واتساب، وبنرسل لك رابط دفع المبلغ كامل'+(t?' ('+money(t)+')':'')+'.</p><a class="pgd-btn pgd-next" target="_blank" rel="noopener" href="'+wa+'">فتح واتساب</a></div>'};
 })();
+/* سلة التسوق: تفاصيل الطلب تطلع كاملة، والكمية (= المبلغ) ما تتغير */
+(function(){
+  var it='html body .cart-item:has(a[href*="p'+CFG.payProduct+'"])';
+  var s=document.createElement('style');s.id='pgpay-css';
+  s.textContent=it+' textarea{min-height:430px!important;line-height:1.7!important;font-size:14px!important}'
+   +it+' salla-quantity-input{pointer-events:none!important;opacity:.7}'
+   +it+' salla-quantity-input button{display:none!important}';
+  document.head.appendChild(s);
+})();
 
 (function cw2(n){var a=home2(),b=catInit();if(a&&b)return;if(n<100)setTimeout(function(){cw2(n+1)},150)})(0);
 (function vw(n){extras();if(visuals()&&document.querySelectorAll('.pg-type[data-pgx]').length)return;if(n<80)setTimeout(function(){vw(n+1)},150)})(0);
