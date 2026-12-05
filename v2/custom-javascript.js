@@ -1005,7 +1005,7 @@ function accStrip(){
   if(!grid||!grid.classList.contains('pg-grid'))return !!cs.dataset.pgac;
   if(cs.dataset.pgac)return true;cs.dataset.pgac=1;
   if(!document.getElementById('pgac-css')){var st=document.createElement('style');st.id='pgac-css';st.textContent=ACCCSS;document.head.appendChild(st)}
-  var cards=[].slice.call(grid.querySelectorAll('a[data-pg-cat]')).filter(function(a){return getComputedStyle(a).display!=='none'&&a.dataset.pgCat!=='tassels'});
+  var cards=[].slice.call(grid.querySelectorAll('a[data-pg-cat]')).filter(function(a){return getComputedStyle(a).display!=='none'&&a.dataset.pgCat!=='tassels'&&a.dataset.pgCat!=='embroidery'});
   var html=cards.map(function(a){
     var cat=a.dataset.pgCat,name=(a.querySelector('h3')||a).textContent.trim(),svg=a.querySelector('svg');
     var acc=(typeof ACCS!=='undefined'?ACCS:[]).filter(function(x){return x[1]===cat})[0];
@@ -1463,7 +1463,7 @@ var POL={
   ['القبول','باستخدامك للمتجر وطلبك منه أنت توافق على هذي الشروط.'],
   ['الأسعار والتسعير','أسعار القماش تُعرض بالمتر، والسعر النهائي يتحدد بعد أخذ المقاسات واختيار الموديل والإكسسوارات. نرسل لك عرض سعر واضح قبل التنفيذ.'],
   ['حجز الزيارة','الزيارة المنزلية متاحة من السبت إلى الخميس صباحاً أو مساءً في المنطقة الشرقية والرياض، ويتم تأكيد الموعد معك.'],
-  ['الدفع','تدفع العربون أو رسوم الزيارة من صفحة الدفع، وتختار طريقة الدفع هناك (تحويل بنكي أو Apple Pay أو تابي).'],
+  ['الدفع','تدفع قيمة طلبك كاملة، أو عربون الزيارة إذا تبغى الفني يجيك، وتختار طريقة الدفع (تحويل بنكي أو Apple Pay أو تابي).'],
   ['الملكية الفكرية','المحتوى والصور والشعار ملك لشركة باريس التجارية ولا يجوز استخدامها بدون إذن.'],
   ['التواصل','لأي استفسار كلمنا على واتساب أو الجوال المذكور أسفل الصفحة.']]}
 };
@@ -1846,7 +1846,7 @@ function cartHTML(){
     return '<div class="pgk-it">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.t)+'</small>'
      +'<span>الكمية: '+(x.q?x.q+' متر':'تتحدد بالمقاس')+' × '+(x.p?x.p+' ر.س':'يحدد لاحقاً')+'</span><em>'+(x.q&&x.p?money(line):'—')+'</em></div></div>'}).join('');
   return '<div class="pgk-cart"><h4>عناصر السلة</h4>'+rows
-   +'<div class="pgk-tot"><span>السعر الإجمالي'+(known?'':' (تقريبي)')+'</span><strong>'+(tot?money(tot):'بعد المقاس')+'</strong></div>'
+   +'<div class="pgk-tot"><span>السعر الإجمالي'+(known?'':' (تقريبي)')+'</span><strong>'+(tot?money(Math.ceil(tot)):'بعد المقاس')+'</strong></div>'
    +'<p class="pgk-n">ⓘ الكمية = عرض الجدار × 2.5 للكسرات. قد يختلف السعر النهائي بعد المعاينة والمقاسات الدقيقة.</p></div>';
 }
 var PRCSS=""
@@ -1896,7 +1896,152 @@ var PRCSS=""
   /* نص الطلب (واتساب/ملاحظة السلة) فيه الأسعار */
   var _wr=winRows;winRows=function(w){var r=_wr(w);w.layers.forEach(function(l,j){if(l.sew)r.push(['خياطة الطبقة '+(j+1),l.sew+' ('+sewP(l.sew)+' ر.س/م)'])});return r};
   var _t=text;text=function(){var t=_t(),it=cartItems();if(!it.length)return t;var tot=0;
-    t+='\n\nعناصر السلة:\n'+it.map(function(x){tot+=x.q*x.p;return '- '+x.n+' ('+x.t+'): '+(x.q||'؟')+' م × '+(x.p||'؟')+' = '+(x.q&&x.p?money(x.q*x.p):'—')}).join('\n')+'\nالإجمالي التقريبي: '+money(tot);return t};
+    t+='\n\nعناصر السلة:\n'+it.map(function(x){tot+=x.q*x.p;return '- '+x.n+' ('+x.t+'): '+(x.q||'؟')+' م × '+(x.p||'؟')+' = '+(x.q&&x.p?money(x.q*x.p):'—')}).join('\n')+'\nالإجمالي: '+money(Math.ceil(tot));return t};
+})();
+
+/* ===== الرول والإكسسوارات: كل وحدة في تصنيفها، بصور منتجات المتجر ===== */
+var SHOP={"roll":[["ستارة رول سادة",50,"https://cdn.salla.sa/nrlOE/8b89a71a-bf83-4a42-b59b-53a5c55a06d2-500x497.0703125-iQkATQxyCEtNBwd67dbnkJZTQ0IULpExQjlxSeBd.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%B3%D8%A7%D8%AF%D8%A9/p923270938"],
+ ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/q7ysFU582PPXV44gV9dnVpIzEdirW5eDUg10DWNs.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p1843070478"],
+ ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/zD3pxUJYuezFqNxR0iFh9WN4NsBKAR5szTuIMbqo.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p2121088965"],
+ ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/yNUPCPukQKDgmqpADblIrY7JnwwSzLny7KWGOb0T.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p220633889"],
+ ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/CCLd5F6Q33jqwDCOZDscYH1105cfnZhyYNXgxRaD.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p426879069"],
+ ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/iEVc3WBO1tIEKg0bgkQoqPlMUXwcp9rbmjFxtfZj.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p432583832"],
+ ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/Wcr7DYsFbxZZpnp2y64vDydt2gagRK2FwxcDKhon.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p764941788"],
+ ["ستائر رول جاكار - 670",60,"https://cdn.salla.sa/nrlOE/8b7ccf8d-addd-4806-b2ff-830359e7b8b0-500x496.5-9jcsHcwU8hDmbHEQYObN1siRvKCOY6VkJQt7ZVaT.webp","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1%20%D8%B1%D9%88%D9%84%20%D8%AC%D8%A7%D9%83%D8%A7%D8%B1%20-%20670/p1493207382"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/oscRiRWbKM71t5CbsKtNKy0sIvrqRJ2vje54dcMG.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1001108410"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/bosBnk5UFegGA8kFe8eZmI0mY8ecWq1vGauXaMkg.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1002925274"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/40jGgMSaHq20Y7UEnderas4z2oIQZT3FzmGGPsMl.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1097973659"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/fZppo3fHuOmkNrtaOHDErUAVQKOLn1eLt1EANcyM.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1203595117"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/O0juQeKAOJVYXl7y1xa5lioiL7oxSJuwDVma54ng.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1373959961"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/bUQROEgCL13DzzSZRlmGvq6c6RX8BtrFHDYDmFDH.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1471926905"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/jcbBSpjJEAhtdS6uck6MSSdv5oOMpduLOhqKdt2r.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1645100263"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/9ciK4AaPEc3jlQwfhcXFgMzd8CIMslrlYpKZlT9D.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1669130213"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/KyTU4qNbkDigpFqevtwVBQqg9gfZJpp1iZYRRFj3.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1816428565"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/qQy9H5MMOT9sjHRQd6zKKFMEdW9F7VcpYTr8nk4C.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1998552795"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/uFZrflmhXuGQtpVHDLWEDsBVaQda3e46VFd9v4pP.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p2101465731"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/JAsG6MhPv3rarfEixAkPDV8Z0Q5lJ5yr86Z0Et1z.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p343730753"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/qsuH6yAbP9dgE402r0SGb8fjdgukezq9zL55niCF.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p644695811"],
+ ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/jp3SGTo6MCjCJ9BtkbLiqtQux3pcV5bWROj0eGYF.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p768040269"],
+ ["ستائر رول مربعات مكتبية - بني فاتح",150,"https://cdn.salla.sa/nrlOE/6j9av9Wu2AlTIknLEpjbmdTP5k2VLtSevIcEM6se.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D9%85%D8%B1%D8%A8%D8%B9%D8%A7%D8%AA-%D9%85%D9%83%D8%AA%D8%A8%D9%8A%D8%A9-%D8%A8%D9%86%D9%8A-%D9%81%D8%A7%D8%AA%D8%AD/p926341219"]],"tieback":[["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/7bFp6HEsm1N2WUBMvLZjRD7FhD2dMPNfXQB2KYTp.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p1235135187"],
+ ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/YfV2lvR9glDnbk1rU4qhr15Z99PHECxNhUqd8lUJ.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p1447818586"],
+ ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/KoUQliovwr6CTcgsrRabq9WhwUxDDMe9QxCbdOYh.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p1608176760"],
+ ["مربط ستارة",25,"https://cdn.salla.sa/nrlOE/12BBe2vOqY8ehrB80nDlkQ8M2KMYYhnUEU9aahAo.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p1658662417"],
+ ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/oP5ctc73GfqH4T8v5dmcJwSyrX0xHLVKD1UgQlo8.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p1709561309"],
+ ["مربط ستارة",25,"https://cdn.salla.sa/nrlOE/xLRfR4twYBuX17VvivQUD3IMWz2MClufUMBe9oKE.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p280617685"],
+ ["مربط ستارة",45,"https://cdn.salla.sa/nrlOE/0B7glRFsgHqcu7ksNODjzPKoSkGBT1u4kMYdjnxm.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p499169716"],
+ ["مربط ستارة",25,"https://cdn.salla.sa/nrlOE/rvWI4V356rwCpbBdEFpsO1usfQIgAX4ctWd8GECc.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p549963763"],
+ ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/dwKpdp4zi3PIBbik3pMsm0dLRSih9wTsjLf4Rlmx.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p574597090"],
+ ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/NW1ObPzbBS0u599vE8sPuWRSFKZoN56g3R3KfapF.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p775240903"]],"holders":[["مساكات ستائر",25,"https://cdn.salla.sa/nrlOE/lkqy6WLM27kfEkdMlsOrzSvJIKEPa2YJ3rDZBTmO.jpg","https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"]],"tape":[["شريط امريكي",40,"https://cdn.salla.sa/nrlOE/se6doGumfR6rurl8Naml8o3E1rjwaa8OHLAFWm8d.jpg","https://paris-sa.com/ar/%D8%B4%D8%B1%D9%8A%D8%B7-%D8%A7%D9%85%D8%B1%D9%8A%D9%83%D9%8A/p681612157"]],"rings":[["حلقات الستائر",0,"https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@ca3934c/v2/acc/rings.jpg",""]]};
+/* التصنيفات بالترتيب المطلوب: الرول بعد اللنن، وكل إكسسوار في تصنيفه. ما فيه منتجات تطريز، فما له تصنيف */
+var SCAT=[['roll','ستائر الرول','ستارة رول'],['tieback','مربط الستائر','مربط'],['holders','مسّاكات الستائر','مسّاكات'],['tape','شريط الستائر','شريط'],['rings','حلقات الستائر','حلقات']];
+var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff!important}"
++"html body .pgc .pgc-c.pgc-pr .pgc-im img{width:100%;height:100%;object-fit:contain;object-position:center}"
++"html body .pgc .pgc-c.pgc-pr[data-k=rings] .pgc-im img,html body .pgc .pgc-c.pgc-pr[data-k=tieback] .pgc-im img{object-fit:cover}"
++"html body .pgc .pgc-c.pgc-pr[data-k=rings] .pgc-im img{object-position:20% center}"
++".pgc-pr .pgc-pp{font-weight:800}";
+(function(){
+  var s=document.createElement('style');s.id='pgsh-css';s.textContent=SHCSS;document.head.appendChild(s);
+  CATS.splice(CATS.length-1,1);SCAT.forEach(function(c){CATS.push([c[0],c[1]])});
+  function isShop(k){return !!SHOP[k]}
+  var _gi=gridItems;gridItems=function(cc){
+    var L=cc==='all'||CTYPES.some(function(t){return t[0]===cc})?_gi(cc).filter(function(x){return x.k==='m'}):[];
+    SCAT.forEach(function(c){if(cc==='all'||cc===c[0]||(cc==='acc'&&c[0]!=='roll'))SHOP[c[0]].forEach(function(p){L.push({k:'p',c:c,p:p})})});
+    return L};
+  countFor=function(c){return gridItems(c).length};
+  function card(x){
+    var c=x.c,p=x.p;
+    return '<article class="pgc-c pgc-pr" data-k="'+c[0]+'"><div class="pgc-im"><img class="pgx-img" alt="'+esc(p[0])+'" loading="lazy" src="'+esc(p[2])+'"><span class="pgc-bd">'+c[2]+'</span></div><div class="pgc-b"><h3>'+esc(p[0])+'</h3><p class="pgc-pp">'+(p[1]?p[1]+' ر.س':'السعر عند الطلب')+'</p>'
+      +(p[3]?'<a class="pgc-btn" href="'+esc(p[3])+'" target="_blank" rel="noopener">عرض المنتج</a>':'<a class="pgc-btn" href="https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن '+p[0])+'" target="_blank" rel="noopener">استفسر واتساب</a>')+'</div></article>'}
+  grid=function(){
+    var all=gridItems(ccat),L=all.filter(function(x){var s=x.k==='m'?('موديل '+x.m+' ستائر '+x.t):(x.p[0]+' '+x.c[1]);return !cq||s.indexOf(cq)>-1});
+    pcr.querySelector('.pgc-grid').innerHTML=L.map(function(x){
+      if(x.k==='p')return card(x);
+      return '<article class="pgc-c"><div class="pgc-im">'+mphoto(x.t,x.i)+'<span class="pgc-bd">ستائر '+x.t+'</span></div><div class="pgc-b"><h3>موديل '+esc(x.m)+'</h3><p>ستائر '+x.t+' · '+priceTxt(x.t,x.m)+'</p><button type="button" class="pgc-btn" data-dm="'+esc(x.t+'|'+x.m)+'">صمّم بهذا الموديل</button>'+prodLink(x.t,x.m)+'</div></article>'
+    }).join('')||'<div class="pgc-empty">ما لقينا نتائج، جرّب كلمة ثانية.</div>';
+    pcr.querySelector('.pgc-cnt').textContent='عرض '+L.length+' من '+all.length;
+  };
+  /* فتح تصنيف: نخلي تبويبه ظاهر في الشريط */
+  function showTab(){var t=pcr&&pcr.querySelector('.pgc-tab.on');if(!t)return;var b=t.parentNode,a=t.getBoundingClientRect(),q=b.getBoundingClientRect();if(a.width)b.scrollLeft+=a.left+a.width/2-q.left-q.width/2}
+  var _rc=renderCat;renderCat=function(){var r=_rc.apply(this,arguments);[60,900,2200].forEach(function(t){setTimeout(showTab,t)});return r};
+  /* بطاقات الإكسسوارات في الرئيسية تفتح تصنيفها مباشرة */
+  window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pgac-c[data-pg-cat],a[data-pg-cat]');if(!a)return;var k=a.dataset.pgCat;if(k!=='accessories'&&!SHOP[k])return;e.preventDefault();e.stopPropagation();openCat(k==='accessories'?'acc':k)},true);
+  SR_TYPES.push(['roll','ستائر الرول','عملية وتتحكم بالضوء']);
+  SCAT.slice(1).forEach(function(c){SR_TYPES.push([c[0],c[1],'إكسسوار'])});
+  /* صور منتجاتنا في خطوة الإكسسوارات بالمصمّم */
+  IMG['acc:مربط']=SHOP.tieback[0][2];IMG['acc:مسّاكات']=SHOP.holders[0][2];
+})();
+/* شريط الإكسسوارات في الرئيسية: نفس صور المنتجات، والتطريز مخفي لأن ما له صور */
+['roll','tieback','holders','tape','rings'].forEach(function(k){ACC_IMG[k]=SHOP[k][k==='roll'?1:0][2]});
+
+/* =====================================================================
+   الدفع: المبلغ كامل، والعربون بس إذا يبغى الفني يجيه
+   - «متأكد من مقاساتي»  ← يدفع قيمة الطلب كاملة
+   - «احجز زيارة معاينة» ← يدفع عربون الزيارة (50 ريال تُخصم من الطلب)
+   ملاحظة: S.path='deposit' بقي اسمه الداخلي القديم، ومعناه الحين «دفع كامل»
+   ===================================================================== */
+/* منتج «طلب تفصيل ستائر» في سلة: سعره 1 ريال والكمية = المبلغ */
+CFG.payProduct=859294864;
+var VISITFEE=50;
+CFG.payOption=1160756430; /* رقم خانة «تفاصيل الطلب» النصية في منتج الدفع */
+/* نشيل طلباتنا القديمة من السلة قبل الإضافة، عشان ما يندفع مرتين */
+function clearOurItems(){
+  var ids=[CFG.payProduct,CFG.depositProduct,CFG.visitProduct].filter(Boolean).map(String);
+  var done=function(){};
+  if(!(salla.cart.details&&salla.cart.deleteItem))return Promise.resolve();
+  return Promise.resolve(salla.cart.details()).then(function(r){
+    var c=(r&&r.data&&(r.data.cart||r.data))||{},it=c.items||[];
+    return it.filter(function(x){return ids.indexOf(String(x.product_id))>-1}).reduce(function(p,x){return p.then(function(){return salla.cart.deleteItem(x.id)})},Promise.resolve())
+  }).catch(done);
+}
+/* المبلغ الكامل (مقرّب لأعلى ريال)، وصفر إذا فيه شي سعره أو مقاسه غير معروف */
+function fullTotal(){
+  var ok=anyDesign();
+  S.win.forEach(function(w){if(!designed(w)){if(w.measure==='visit')ok=false;return}
+    if(!meters(w))ok=false;
+    w.layers.forEach(function(l){if(l.type&&(!PRICE_M[l.type+'|'+l.model]||!l.sew))ok=false})});
+  if(!ok)return 0;
+  return Math.ceil(cartItems().reduce(function(t,x){return t+x.q*x.p},0));
+}
+function extras(){return S.win.some(function(w){return designed(w)&&(w.install==='ماصورة'||w.install==='مجرى'||w.acc.length)})}
+(function(){
+  var _b=body;body=function(){var h=_b();
+    if(cur==='general'){
+      h=h.replace('يجيك مختصنا بالعينات ويأخذ المقاسات بدقة. رسوم الزيارة 50 ريال تُخصم بالكامل من إجمالي طلبك اللاحق.','يجيك الفني بالعينات ويأخذ المقاسات بدقة. تدفع عربون '+VISITFEE+' ريال يُخصم بالكامل من إجمالي طلبك.')
+       .replace('متأكد من مقاساتي، أكمل الطلب','متأكد من مقاساتي، أدفع كامل')
+       .replace('نراجع طلبك ونرسل لك السعر النهائي، وتدفع العربون ونبدأ التفصيل.','تدفع قيمة طلبك كاملة ونبدأ التفصيل.')
+       .replace('إكمال الطلب بالعربون يحتاج تصميم ومقاسات لكل شباك، فاخترنا لك الزيارة.','الدفع الكامل يحتاج تصميم ومقاسات لكل شباك، فاخترنا لك زيارة الفني.')
+       .replace('ممتاز! الخطوة الجاية بياناتك، وبعدها تدفع العربون من صفحة الدفع في المتجر.',fullTotal()?'ممتاز! الخطوة الجاية بياناتك، وبعدها تدفع المبلغ كامل ('+money(fullTotal())+').':'بعض اختياراتك سعرها عند الطلب، نرسل لك المبلغ الكامل بعد ما يوصلنا طلبك.');
+    }
+    if(cur==='review'&&S.path==='deposit'&&!(fullTotal()&&CFG.payProduct))h=h.replace('بعد التأكيد تنتقل لصفحة الدفع في المتجر وتختار طريقة الدفع.','بعد التأكيد يوصلنا طلبك على واتساب ونرسل لك رابط الدفع.');
+    return h};
+  var _a=amountHTML;amountHTML=function(){
+    if(S.path==='visit')return _a().replace('<small>المطلوب الحين</small>','<small>عربون زيارة الفني</small>').replace('رسوم الزيارة تُخصم','العربون يُخصم');
+    var t=fullTotal();
+    if(!t)return '<small>المبلغ الكامل</small><strong>يتحدد بعد المراجعة</strong><p>بعض اختياراتك سعرها عند الطلب.</p>';
+    return '<small>المطلوب دفعه (المبلغ كامل)</small><strong>'+money(t)+'</strong><p>قيمة القماش والتفصيل'+(extras()?'. الماصورة أو المجرى والإكسسوارات مو محسوبة هنا.':'.')+'</p><div class="pgd-pay"><span>تحويل بنكي</span><span>Apple Pay</span><span>تابي</span></div>'};
+  var _ir=infoRows;infoRows=function(){var r=_ir(),t=fullTotal();r[0]=['طريقة الإكمال',S.path==='visit'?'زيارة الفني (عربون '+VISITFEE+' ريال يُخصم من الطلب)':'متأكد من المقاسات – دفع المبلغ كامل'+(t?' ('+money(t)+')':'')];return r};
+  var _s=side;side=function(){_s();var el=root&&root.querySelector('.pgd-side .tot');if(!el)return;var t=fullTotal();
+    if(S.path==='visit')el.innerHTML='عربون زيارة الفني<strong>'+VISITFEE+' ر.س</strong>يُخصم من إجمالي طلبك';
+    else if(t)el.innerHTML=(S.path==='deposit'?'المطلوب دفعه':'قيمة طلبك')+'<strong>'+money(t)+'</strong>المبلغ كامل';
+    else el.innerHTML='المبلغ<strong>'+(needVisit()?'بعد المعاينة':'يتحدد لاحقاً')+'</strong>حسب القماش والمقاسات'};
+  var _r=render;render=function(){var r=_r.apply(this,arguments);
+    if(cur==='review'&&S.path==='deposit'){var b=root.querySelector('[data-a=next]'),t=fullTotal();if(b)b.textContent=t&&CFG.payProduct?'ادفع '+money(t):'أرسل الطلب'}
+    return r};
+  var _sub=submit;submit=function(){
+    if(S.path!=='deposit'){
+      if(window.salla&&salla.cart&&salla.cart.addItem){var self=this,args=arguments;root.querySelector('[data-a=next]').textContent='جاري التحويل للدفع...';return clearOurItems().then(function(){return _sub.apply(self,args)})}
+      return _sub();
+    }
+    var b=root.querySelector('[data-a=next]'),t=fullTotal();
+    if(t&&CFG.payProduct&&window.salla&&salla.cart&&salla.cart.addItem){
+      b.textContent='جاري التحويل للدفع...';
+      var item={id:CFG.payProduct,quantity:t,notes:text()};
+      if(CFG.payOption){item.options={};item.options[CFG.payOption]=text()} /* التفاصيل تطلع للعميل تحت المنتج */
+      clearOurItems().then(function(){return salla.cart.addItem(item)}).then(function(){pgCheckout()}).catch(function(){err('ما قدرنا نضيف الطلب للسلة، حاول مرة ثانية.');b.textContent='حاول مرة ثانية'});
+      return}
+    var wa='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(text());
+    window.open(wa,'_blank');
+    root.querySelector('.pgd-card').innerHTML='<div class="pgd-done"><h2>تم تجهيز طلبك</h2><p>كمّل الإرسال في واتساب، وبنرسل لك رابط دفع المبلغ كامل'+(t?' ('+money(t)+')':'')+'.</p><a class="pgd-btn pgd-next" target="_blank" rel="noopener" href="'+wa+'">فتح واتساب</a></div>'};
 })();
 
 (function cw2(n){var a=home2(),b=catInit();if(a&&b)return;if(n<100)setTimeout(function(){cw2(n+1)},150)})(0);
