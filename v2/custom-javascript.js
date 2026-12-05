@@ -624,7 +624,7 @@ var PRODS={'بلاك أوت|001':[1266736163,'ستارة بلاك آوت 001'],'
 /* سعر المتر لكل موديل (من ورقة الأسعار) — المصدر الوحيد للأسعار */
 var PRICE_M={'بلاك أوت|001':30,'بلاك أوت|002':30,'بلاك أوت|8670':30,
              'شفافة|شيفون 004':20,'شفافة|كتان 1100':20,
-             'لنن|1300':25,'لنن|003':25};
+             'لنن|1300':25,'لنن|003':25,'لنن|300':25};
 function prodLink(t,m){return ''}
 var HCSS="html body .pg-hero.pgx-ph{background:radial-gradient(ellipse 60% 70% at 50% 38%,#FFFFFF 0,#FCF9F2 45%,#EEE4D0 100%)!important}"
 +".pgx-win2{position:absolute;left:24%;right:24%;top:30px;bottom:9%;z-index:0;background:linear-gradient(180deg,#FFFFFF,#F2F7FA 55%,#FBF8F1);box-shadow:0 0 90px 30px rgba(255,255,255,.9)}"
