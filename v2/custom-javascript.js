@@ -1823,8 +1823,8 @@ function heroPhoto(){
    - المراجعة والملخص: عناصر السلة (القماش + التفصيل) والمجموع
    ===================================================================== */
 /* تفصيل لكل متر — شريط 20 من الورقة؛ الحلقات والكالونات 15 (تأكد من الرقم) */
-var SEW=[{v:'شريط',p:20,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/tape.jpg'},{v:'حلقات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/rings.jpg'},{v:'كالونات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/pleat.jpg'},{v:'ويفي',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/wave.jpg'}];
-/* المجرى: ويفي بدل كالونات (سعر ويفي 15 مؤقت — تأكد من الرقم) */
+var SEW=[{v:'شريط',p:20,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/tape.jpg'},{v:'حلقات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/rings.jpg'},{v:'كالونات',p:15,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/pleat.jpg'},{v:'ويفي',p:30,img:'https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/steps/wave.jpg'}];
+/* المجرى: ويفي بدل كالونات (سعر ويفي 30 ر.س/متر) */
 function sewOpts(w){var x=w&&w.install==='مجرى'?'كالونات':'ويفي';return SEW.filter(function(s){return s.v!==x})}
 /* اختيار قديم ما يناسب المجرى/الماصورة يتحول لبديله */
 function sewFix(w){var m=w&&w.install==='مجرى'?{'كالونات':'ويفي'}:{'ويفي':'كالونات'};(w&&w.layers||[]).forEach(function(l){if(m[l.sew])l.sew=m[l.sew]});if(w&&m[w.head])w.head=m[w.head]}
