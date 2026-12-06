@@ -1834,13 +1834,15 @@ var FOLD={'شريط':2,'حلقات':2,'كالونات':2.5,'ويفي':3};
 function sewP(v){var s=SEW.filter(function(x){return x.v===v})[0];return s?s.p:0}
 function priceTxt(t,m){var p=PRICE_M[t+'|'+m];return p?p+' ر.س / المتر':'السعر عند الطلب'}
 function meters(w,l){if(w.measure==='visit'||!(+w.w>0))return 0;var f=(l&&FOLD[l.sew])||FULL;return Math.ceil(+w.w/100*f*4)/4}
+/* التفصيل بعرض الجدار بالمتر (100 سم = 1) */
+function wallM(w){if(w.measure==='visit'||!(+w.w>0))return 0;return Math.ceil(+w.w/100*4)/4}
 function money(n){return (Math.round(n*100)/100).toLocaleString('en-US')+' ر.س'}
 function cartItems(){
   var it=[];
   S.win.forEach(function(w,wi){if(!designed(w))return;
     w.layers.forEach(function(l,li){if(!l.type)return;var p=PRICE_M[l.type+'|'+l.model]||0,q=meters(w,l);
       it.push({n:'ستارة '+l.type+' · '+l.model+(l.color?' · '+l.color:''),t:'نافذة '+(wi+1)+' · طبقة '+(li+1),q:q,p:p,img:(typeof IMG!=='undefined'&&IMG['model:'+l.type+':'+l.model])||''});
-      if(l.sew)it.push({n:'خدمة تفصيل '+l.sew,t:'نافذة '+(wi+1)+' · طبقة '+(li+1),q:q,p:sewP(l.sew),img:(SEW.filter(function(x){return x.v===l.sew})[0]||{}).img});
+      if(l.sew)it.push({n:'خدمة تفصيل '+l.sew,t:'نافذة '+(wi+1)+' · طبقة '+(li+1),q:wallM(w),p:sewP(l.sew),img:(SEW.filter(function(x){return x.v===l.sew})[0]||{}).img});
     })});
   return it;
 }
@@ -1852,7 +1854,7 @@ function cartHTML(){
      +'<span>الكمية: '+(x.q?x.q+' متر':'تتحدد بالمقاس')+' × '+(x.p?x.p+' ر.س':'يحدد لاحقاً')+'</span><em>'+(x.q&&x.p?money(line):'—')+'</em></div></div>'}).join('');
   return '<div class="pgk-cart"><h4>عناصر السلة</h4>'+rows
    +'<div class="pgk-tot"><span>السعر الإجمالي'+(known?'':' (تقريبي)')+'</span><strong>'+(tot?money(Math.ceil(tot)):'بعد المقاس')+'</strong></div>'
-   +'<p class="pgk-n">ⓘ الكمية = عرض الجدار × الكسرات: شريط وحلقات ×2، كالونات ×2.5، ويفي ×3. قد يختلف السعر النهائي بعد المعاينة والمقاسات الدقيقة.</p></div>';
+   +'<p class="pgk-n">ⓘ القماش = عرض الجدار × الكسرات (شريط وحلقات ×2، كالونات ×2.5، ويفي ×3)، والتفصيل بعرض الجدار. قد يختلف السعر النهائي بعد المعاينة والمقاسات الدقيقة.</p></div>';
 }
 var PRCSS=""
 +".pgk-sewl{display:grid;gap:18px}.pgk-ly{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #E2D6C3;border-radius:16px;padding:16px}"
