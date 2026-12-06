@@ -1911,7 +1911,9 @@ var PRCSS=""
   /* عناصر السلة: في المراجعة وفي الملخص */
   var _a=amountHTML;amountHTML=function(){return _a()};
   var _b2=body;body=function(){var h=_b2();if(cur==='review')h=h.replace('<div class="pgd-amt">',cartHTML()+'<div class="pgd-amt">');return h};
-  var _s=side;side=function(){_s();var el=root&&root.querySelector('.pgd-side');if(el&&cur!=='review')el.insertAdjacentHTML('beforeend',cartHTML())};
+  var _s=side;side=function(){_s();var el=root&&root.querySelector('.pgd-side');if(el&&cur!=='review'){var c=cartHTML();if(c){el.insertAdjacentHTML('beforeend',c);
+      /* السلة تغني عن «ملخص طلبك» وقيمته (إلا عربون الزيارة) */
+      [].forEach.call(el.querySelectorAll(':scope>h4,:scope>.wn'+(S.path==='visit'?'':',:scope>.tot')),function(x){x.remove()})}}};
   /* نص الطلب (واتساب/ملاحظة السلة) فيه الأسعار */
   var _rs=render;render=function(){(S.win||[]).forEach(sewFix);return _rs.apply(this,arguments)};
   var _wr=winRows;winRows=function(w){var r=_wr(w);w.layers.forEach(function(l,j){if(l.sew)r.push(['خياطة الطبقة '+(j+1),l.sew+' ('+sewP(l.sew)+' ر.س/م)'])});return r};
