@@ -1836,6 +1836,7 @@ function priceTxt(t,m){var p=PRICE_M[t+'|'+m];return p?p+' ر.س / المتر':'
 function meters(w,l){if(w.measure==='visit'||!(+w.w>0))return 0;var f=(l&&FOLD[l.sew])||FULL;return Math.ceil(+w.w/100*f*4)/4}
 /* التفصيل بعرض الجدار بالمتر (100 سم = 1) */
 function wallM(w){if(w.measure==='visit'||!(+w.w>0))return 0;return Math.ceil(+w.w/100*4)/4}
+var INSTALL_P=45; /* تركيب لكل متر من عرض الجدار */
 function money(n){return (Math.round(n*100)/100).toLocaleString('en-US')+' ر.س'}
 function cartItems(){
   var it=[];
@@ -1843,18 +1844,24 @@ function cartItems(){
     w.layers.forEach(function(l,li){if(!l.type)return;var p=PRICE_M[l.type+'|'+l.model]||0,q=meters(w,l);
       it.push({n:'ستارة '+l.type+' · '+l.model+(l.color?' · '+l.color:''),t:'نافذة '+(wi+1)+' · طبقة '+(li+1),q:q,p:p,img:(typeof IMG!=='undefined'&&IMG['model:'+l.type+':'+l.model])||''});
       if(l.sew)it.push({n:'خدمة تفصيل '+l.sew,t:'نافذة '+(wi+1)+' · طبقة '+(li+1),q:wallM(w),p:sewP(l.sew),img:(SEW.filter(function(x){return x.v===l.sew})[0]||{}).img});
-    })});
+    });
+    it.push({n:'خدمة تركيب الستائر',t:'نافذة '+(wi+1),q:wallM(w),p:INSTALL_P,img:''});
+  });
   return it;
 }
 function cartHTML(){
   var it=cartItems();if(!it.length)return '';
   var tot=0,known=true;
-  var rows=it.map(function(x){var line=x.q*x.p;if(!x.q||!x.p)known=false;tot+=line;
-    return '<div class="pgk-it">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b><small>'+esc(x.t)+'</small>'
-     +'<span>الكمية: '+(x.q?x.q+' متر':'تتحدد بالمقاس')+' × '+(x.p?x.p+' ر.س':'يحدد لاحقاً')+'</span><em>'+(x.q&&x.p?money(line):'—')+'</em></div></div>'}).join('');
+  /* مجموعة لكل نافذة (تنطوي) والقائمة تمرر داخل الصندوق */
+  var G=[],gi={};
+  it.forEach(function(x){var k=x.t.split(' · ')[0];if(!(k in gi)){gi[k]=G.length;G.push({k:k,s:0,r:[]})}var g=G[gi[k]],line=x.q*x.p;if(!x.q||!x.p)known=false;tot+=line;g.s+=line;
+    var sub=x.t.split(' · ')[1];
+    g.r.push('<div class="pgk-it">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'<i></i>')+'<div><b>'+esc(x.n)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')
+     +'<span>الكمية: '+(x.q?x.q+' متر':'بالمقاس')+' × '+(x.p?x.p+' ر.س':'لاحقاً')+'</span><em>'+(x.q&&x.p?money(line):'—')+'</em></div></div>')});
+  var rows='<div class="pgk-list">'+G.map(function(g){return '<details class="pgk-g" open><summary><span>'+esc(g.k)+'</span><strong>'+(g.s?money(g.s):'')+'</strong></summary>'+g.r.join('')+'</details>'}).join('')+'</div>';
   return '<div class="pgk-cart"><h4>عناصر السلة</h4>'+rows
    +'<div class="pgk-tot"><span>السعر الإجمالي'+(known?'':' (تقريبي)')+'</span><strong>'+(tot?money(Math.ceil(tot)):'بعد المقاس')+'</strong></div>'
-   +'<p class="pgk-n">ⓘ القماش = عرض الجدار × الكسرات (شريط وحلقات ×2، كالونات ×2.5، ويفي ×3)، والتفصيل بعرض الجدار. قد يختلف السعر النهائي بعد المعاينة والمقاسات الدقيقة.</p></div>';
+   +'<p class="pgk-n">ⓘ القماش = عرض الجدار × الكسرات (شريط وحلقات ×2، كالونات ×2.5، ويفي ×3)، والتفصيل والتركيب بعرض الجدار. قد يختلف السعر النهائي بعد المعاينة والمقاسات الدقيقة.</p></div>';
 }
 var PRCSS=""
 +".pgk-sewl{display:grid;gap:18px}.pgk-ly{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid #E2D6C3;border-radius:16px;padding:16px}"
@@ -1871,6 +1878,11 @@ var PRCSS=""
 +".pgk-it b{display:block;font-size:14.5px;color:#5B4636}.pgk-it small{display:block;font-size:12px;color:#8A7A68}.pgk-it span{display:block;font-size:13px;color:#6B5340;margin-top:3px}.pgk-it em{display:block;font-style:normal;font-weight:700;color:#A0643A;margin-top:2px}"
 +".pgk-tot{display:flex;justify-content:space-between;align-items:center;background:#F6F1E9;border:1px solid #CBB89A;border-radius:12px;padding:14px 16px;margin-top:10px}.pgk-tot span{font-weight:700;color:#5B4636}.pgk-tot strong{font-size:24px;color:#A0643A}"
 +".pgk-n{font-size:12.5px;color:#7A6450;margin:10px 0 0}"
++".pgk-list{max-height:380px;overflow-y:auto;overscroll-behavior:contain;padding-left:2px}"
++".pgk-g{border-right:3px solid #A0643A;background:#FAF6F0;border-radius:10px;padding:0 8px 4px;margin-bottom:10px}"
++".pgk-g summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 4px;font-weight:700;color:#5B4636;list-style:none}.pgk-g summary::-webkit-details-marker{display:none}"
++".pgk-g summary span:before{content:'⌄';display:inline-block;margin-left:6px;transition:transform .2s}.pgk-g:not([open]) summary span:before{transform:rotate(90deg)}.pgk-g summary strong{font-size:14px;color:#5B4636}"
++".pgk-g .pgk-it{background:#fff;margin-bottom:6px}"
 +"html body .pgd .pgd-side .pgk-cart{padding:12px;margin-top:10px}html body .pgd .pgd-side .pgk-it{grid-template-columns:36px 1fr;padding:8px}html body .pgd .pgd-side .pgk-it img,html body .pgd .pgd-side .pgk-it>i{width:36px;height:36px}html body .pgd .pgd-side .pgk-tot strong{font-size:19px}";
 (function(){
   var s=document.createElement('style');s.id='pgk-css';s.textContent=PRCSS;document.head.appendChild(s);
@@ -1915,7 +1927,7 @@ var SHOP={"roll":[["ستارة رول سادة",50,"https://cdn.salla.sa/nrlOE/8
  ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/CCLd5F6Q33jqwDCOZDscYH1105cfnZhyYNXgxRaD.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p426879069"],
  ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/iEVc3WBO1tIEKg0bgkQoqPlMUXwcp9rbmjFxtfZj.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p432583832"],
  ["ستارة رول تركي طبقتين",200,"https://cdn.salla.sa/nrlOE/Wcr7DYsFbxZZpnp2y64vDydt2gagRK2FwxcDKhon.png","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9-%D8%B1%D9%88%D9%84-%D8%AA%D8%B1%D9%83%D9%8A-%D8%B7%D8%A8%D9%82%D8%AA%D9%8A%D9%86/p764941788"],
- ["ستائر رول جاكار - 670",60,"https://cdn.salla.sa/nrlOE/8b7ccf8d-addd-4806-b2ff-830359e7b8b0-500x496.5-9jcsHcwU8hDmbHEQYObN1siRvKCOY6VkJQt7ZVaT.webp","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1%20%D8%B1%D9%88%D9%84%20%D8%AC%D8%A7%D9%83%D8%A7%D8%B1%20-%20670/p1493207382"],
+ ["ستائر رول جاكار - 670",60,"https://cdn.salla.sa/nrlOE/8b7ccf8d-addd-4806-b2ff-830359e7b8b0-500x496.5-9jcsHcwU8hDmbHEQYObN1siRvKCOY6VkJQt7ZVaT.webp","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1%20%D8%B1%D9%88%D9%84%20%D8%AC%D8%A7%D9%83%D8%A7%D8%B1%20-%20670/p1493207382"],["ستائر رول جاكار",200,"https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/placeholder.png","https://paris-sa.com/ar/ستائر-رول-جاكار/p1574962703"],["ستائر رول جاكار",200,"https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/placeholder.png","https://paris-sa.com/ar/ستائر-رول-جاكار/p1899167494"],["ستائر رول جاكار",200,"https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/placeholder.png","https://paris-sa.com/ar/ستائر-رول-جاكار/p344778813"],["ستائر رول جاكار",200,"https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/placeholder.png","https://paris-sa.com/ar/ستائر-رول-جاكار/p1759160883"],["ستائر رول جاكار",200,"https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/placeholder.png","https://paris-sa.com/ar/ستائر-رول-جاكار/p736018740"],["ستائر رول جاكار",200,"https://cdn.assets.salla.network/prod/stores/themes/default/assets/images/placeholder.png","https://paris-sa.com/ar/ستائر-رول-جاكار/p1509007915"],
  ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/oscRiRWbKM71t5CbsKtNKy0sIvrqRJ2vje54dcMG.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1001108410"],
  ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/bosBnk5UFegGA8kFe8eZmI0mY8ecWq1vGauXaMkg.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1002925274"],
  ["ستائر رول ثري دي",120,"https://cdn.salla.sa/nrlOE/40jGgMSaHq20Y7UEnderas4z2oIQZT3FzmGGPsMl.jpg","https://paris-sa.com/ar/%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1-%D8%B1%D9%88%D9%84-%D8%AB%D8%B1%D9%8A-%D8%AF%D9%8A/p1097973659"],
@@ -1961,7 +1973,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
   function card(x){
     var c=x.c,p=x.p;
     return '<article class="pgc-c pgc-pr" data-k="'+c[0]+'"><div class="pgc-im"><img class="pgx-img" alt="'+esc(p[0])+'" loading="lazy" src="'+esc(p[2])+'"><span class="pgc-bd">'+c[2]+'</span></div><div class="pgc-b"><h3>'+esc(p[0])+'</h3><p class="pgc-pp">'+(p[1]?(c[0]==='roll'&&!/p1669130213$/.test(p[3])?'من ':'')+p[1]+' ر.س':'السعر عند الطلب')+'</p>'
-      +(p[3]?'<button type="button" class="pgc-btn" data-add="'+p[3].split('/p').pop()+'">أضف للسلة</button>':'<a class="pgc-btn" href="https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن '+p[0])+'" target="_blank" rel="noopener">استفسر واتساب</a>')+'</div></article>'}
+      +(p[3]?'<button type="button" class="pgc-btn" data-add="'+p[3].split('/p').pop()+'">أضف للسلة</button><a class="pgc-btn pgc-view" href="'+esc(p[3])+'">عرض المنتج</a>':'<a class="pgc-btn" href="https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن '+p[0])+'" target="_blank" rel="noopener">استفسر واتساب</a>')+'</div></article>'}
   /* كل تصنيف قسم بعنوانه تحت الثاني */
   function secKey(x){return x.k==='p'?x.c[0]:CTYPES.filter(function(t){return t[1]===x.t})[0][0]}
   function secHTML(k,n){var c=CATS.filter(function(c){return c[0]===k})[0];return '<h2 class="pgc-sec">'+(c?c[1]:'')+'<small>'+n+'</small></h2>'}
@@ -2236,6 +2248,7 @@ var SCCSS=""
   s.textContent=sel+'{display:flex!important;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;border-radius:999px!important;border:0!important;background:linear-gradient(180deg,#B0743F,#A0643A)!important;color:#FFFFFF!important;font-weight:800!important;font-size:15.5px!important;text-decoration:none!important}'
    +hov+'{filter:brightness(1.07);color:#FFFFFF!important}'
    +'html body .pgc .pgc-grid .pgc-c .pgc-btn{width:100%;padding:8px 10px}'
+   +'html body .pgc .pgc-grid .pgc-c a.pgc-btn.pgc-view{background:transparent!important;color:#A0643A!important;border:1.5px solid #A0643A!important;margin-top:8px;text-decoration:none}html body .pgc .pgc-grid .pgc-c a.pgc-btn.pgc-view:hover{background:#A0643A!important;color:#fff!important}'
    +'html body .pg-hero.pg-hero .pgr-cta a.o{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;border-radius:999px;font-weight:800}';
   document.head.appendChild(s);
 })();
