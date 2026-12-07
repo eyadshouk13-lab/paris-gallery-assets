@@ -44,7 +44,7 @@ var ACC=[
   {v:'مسّاكات',d:'مسّاكات جدارية تثبّت الستارة مفتوحة.'},
   {v:'تطريز',d:'تطريز على الحواف أو على القماش.'}
 ];
-var CITIES=['الدمام','الخبر','الظهران','القطيف','الرياض'];
+var CITIES=['الدمام','الخبر','الظهران','القطيف'];
 var SLOTS=['الفترة الصباحية (9ص – 12م)','الفترة المسائية (4م – 9م)'];
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -717,8 +717,8 @@ function extras(){
   if(!st&&!ar&&!ct)return false;
   if(!document.getElementById('pgy-css')){var s=document.createElement('style');s.id='pgy-css';s.textContent=YCSS;document.head.appendChild(s)}
   if(st&&!st.dataset.pgy){st.dataset.pgy=1;var lg=document.querySelector('.store-header a.navbar-brand img'),bd=st.querySelector('.pg-badge');
-    if(bd)bd.innerHTML='<div class="pgy-dr"></div>'+(lg?'<img class="pgy-logo" src="'+esc(lg.src)+'" alt="باريس جاليري">':'')+'<b>+40</b><span>سنة من الفخامة والحرفية اليدوية</span><em>خبرة أكثر من 40 سنة</em>'}
-  if(ar&&!ar.dataset.pgy){ar.dataset.pgy=1;var Q=[['Dammam, Saudi Arabia',9],['Riyadh, Saudi Arabia',10]];
+    if(bd)bd.innerHTML='<div class="pgy-dr"></div>'+(lg?'<img class="pgy-logo" src="'+esc(lg.src)+'" alt="باريس">':'')+'<b>+40</b><span>سنة من الفخامة والحرفية اليدوية</span><em>خبرة أكثر من 40 سنة</em>'}
+  if(ar&&!ar.dataset.pgy){ar.dataset.pgy=1;var Q=[['Dammam, Saudi Arabia',9]];
     ar.querySelectorAll('.pg-area').forEach(function(c,i){var q=Q[i]||Q[0],f=document.createElement('div');f.className='pgy-map';
       f.innerHTML='<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="خريطة '+esc((c.querySelector('h3')||{}).textContent||'')+'" src="https://maps.google.com/maps?q='+encodeURIComponent(q[0])+'&z='+q[1]+'&output=embed"></iframe>';c.insertBefore(f,c.firstChild)})}
   if(ct&&!ct.dataset.pgy){var g=ct.querySelector('.pg-cg');if(g){ct.dataset.pgy=1;var a=document.createElement('a');a.className='pgy-wa';a.target='_blank';a.rel='noopener';
@@ -729,6 +729,16 @@ function extras(){
 (function lx(){var s=document.createElement('style');s.id='pglx-css';s.textContent="html body #pg-story::before{display:none!important}";(document.head||document.documentElement).appendChild(s)})();
 /* ===== إخفاء الشعار اللي فوق +40 ===== */
 (function hl(){var s=document.createElement('style');s.id='pghl-css';s.textContent="html body #pg-story .pgy-logo{display:none!important}";(document.head||document.documentElement).appendChild(s)})();
+/* ===== الخدمة في المنطقة الشرقية فقط ===== */
+(function east(n){
+  var ar=document.getElementById('pg-areas'),fq=document.getElementById('pg-faq');
+  if(ar&&!ar.dataset.pge){ar.dataset.pge=1;
+    ar.querySelectorAll('.pg-area').forEach(function(c){if(!/الشرقية/.test((c.querySelector('h3')||{}).textContent||''))c.remove()});
+    var gr=ar.querySelector('.pg-grid');if(gr){gr.style.gridTemplateColumns='minmax(0,560px)';gr.style.justifyContent='center'}
+    var hp=ar.querySelector('.pg-head p');if(hp)hp.textContent='فريقنا يوصلك لين بيتك للزيارة والتركيب في المنطقة الشرقية.'}
+  if(fq)fq.querySelectorAll('.a').forEach(function(a){if(/والرياض/.test(a.textContent))a.textContent=a.textContent.replace(/\s*والرياض/,'')});
+  if(n<80&&!(ar&&fq))setTimeout(function(){east(n+1)},150);
+})(0);
 
 /* ===== صور حقيقية + صفحة الكتالوج + شريط الثقة ===== */
 function U(id,w){return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+(w||800)+'&q=72'}
@@ -1331,9 +1341,9 @@ function newFooter(){
   var wa='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن الستائر');
   var f=document.createElement('footer');f.className='pgft';
   f.innerHTML='<div class="pgft-in">'
-   +'<div><img src="https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@c304a5f/v2/logo-horizontal-dark.png" alt="شركة باريس التجارية"><p>شركة باريس التجارية، أكثر من 40 سنة في تفصيل الستائر والأقمشة. نفصّل لك على مقاس شبابيكك ونركّبها لين بيتك في المنطقة الشرقية والرياض.</p><div class="pgft-reg"><div><small>السجل التجاري</small><b dir="ltr">2050112500</b></div><div><small>الرقم الضريبي</small><b dir="ltr">310721218300003</b></div></div></div>'
+   +'<div><img src="https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@c304a5f/v2/logo-horizontal-dark.png" alt="شركة باريس التجارية"><p>شركة باريس التجارية، أكثر من 40 سنة في تفصيل الستائر والأقمشة. نفصّل لك على مقاس شبابيكك ونركّبها لين بيتك في المنطقة الشرقية.</p><div class="pgft-reg"><div><small>السجل التجاري</small><b dir="ltr">2050112500</b></div><div><small>الرقم الضريبي</small><b dir="ltr">310721218300003</b></div></div></div>'
    +'<div><h3>روابط مهمة</h3><ul>'+ftLink('pg-faq','اعرف قبل ما تشتري')+'<li><a href="?design=type">صمّم ستارتك</a></li><li><a href="?design=general">احجز زيارة منزلية</a></li><li><a href="?page=return" data-pp="return">سياسة الاستبدال والاسترجاع</a></li><li><a href="?page=privacy" data-pp="privacy">سياسة الاستخدام والخصوصية</a></li></ul></div>'
-   +'<div><h3>تواصل معنا</h3><ul class="pgft-cl"><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>موقعنا</b><span>الدمام · الخبر · الظهران · القطيف · الرياض</span></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><div><b>رقم الهاتف</b><a href="tel:+'+CFG.wa+'" dir="ltr">+966 55 356 2193</a></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M8.5 8.5c0 3 3 6 6 6l1.3-1.3-2-1-1 .7a4 4 0 01-2-2l.7-1-1-2z"/></svg></span><div><b>واتساب</b><a href="'+wa+'" target="_blank" rel="noopener" dir="ltr">+966 55 356 2193</a></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>البريد الإلكتروني</b><a href="mailto:paristrade.dmm@gmail.com" dir="ltr">paristrade.dmm@gmail.com</a></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>مواعيد الزيارة</b><span>من السبت إلى الخميس</span><span>صباحاً ومساءً</span></div></li></ul></div>'
+   +'<div><h3>تواصل معنا</h3><ul class="pgft-cl"><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>موقعنا</b><span>الدمام · الخبر · الظهران · القطيف</span></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><div><b>رقم الهاتف</b><a href="tel:+'+CFG.wa+'" dir="ltr">+966 55 356 2193</a></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 00-7.8 13.5L3 21l4.6-1.2A9 9 0 1012 3z"/><path d="M8.5 8.5c0 3 3 6 6 6l1.3-1.3-2-1-1 .7a4 4 0 01-2-2l.7-1-1-2z"/></svg></span><div><b>واتساب</b><a href="'+wa+'" target="_blank" rel="noopener" dir="ltr">+966 55 356 2193</a></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><b>البريد الإلكتروني</b><a href="mailto:paristrade.dmm@gmail.com" dir="ltr">paristrade.dmm@gmail.com</a></div></li><li class="pgft-ct"><span class="pgft-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>مواعيد الزيارة</b><span>من السبت إلى الخميس</span><span>صباحاً ومساءً</span></div></li></ul></div>'
    +'</div><div class="pgft-c"><div class="pgft-pay">'+['tabby_installment_mini|تابي','apple_pay_mini|Apple Pay','stc_pay_mini|STC Pay','bank_mini|تحويل بنكي','credit_card_mini|فيزا وماستركارد','mada_mini|مدى'].map(function(x){var q=x.split('|');return '<span><img src="https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@cacb6fb/v2/pay/'+q[0]+'.png" alt="'+q[1]+'" title="'+q[1]+'" loading="lazy"></span>'}).join('')+'</div><div>جميع الحقوق محفوظة | 2026 شركة باريس التجارية</div></div>';
   old.parentNode.insertBefore(f,old);
   return true;
@@ -1464,7 +1474,7 @@ var POL={
  'terms':{t:'شروط الاستخدام',u:'آخر تحديث: 2026',s:[
   ['القبول','باستخدامك للمتجر وطلبك منه أنت توافق على هذي الشروط.'],
   ['الأسعار والتسعير','أسعار القماش تُعرض بالمتر، والسعر النهائي يتحدد بعد أخذ المقاسات واختيار الموديل والإكسسوارات. نرسل لك عرض سعر واضح قبل التنفيذ.'],
-  ['حجز الزيارة','الزيارة المنزلية متاحة من السبت إلى الخميس صباحاً أو مساءً في المنطقة الشرقية والرياض، ويتم تأكيد الموعد معك.'],
+  ['حجز الزيارة','الزيارة المنزلية متاحة من السبت إلى الخميس صباحاً أو مساءً في المنطقة الشرقية، ويتم تأكيد الموعد معك.'],
   ['الدفع','تدفع قيمة طلبك كاملة، وزيارة الفني مجانية، وتختار طريقة الدفع (تحويل بنكي أو Apple Pay أو تابي).'],
   ['الملكية الفكرية','المحتوى والصور والشعار ملك لشركة باريس التجارية ولا يجوز استخدامها بدون إذن.'],
   ['التواصل','لأي استفسار كلمنا على واتساب أو الجوال المذكور أسفل الصفحة.']]}
