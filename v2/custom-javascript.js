@@ -1961,6 +1961,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
 +"html body .pgc .pgc-c.pgc-pr[data-k=rings] .pgc-im img,html body .pgc .pgc-c.pgc-pr[data-k=tieback] .pgc-im img{object-fit:cover}"
 +"html body .pgc .pgc-c.pgc-pr[data-k=rings] .pgc-im img{object-position:20% center}"
 +".pgc-pr .pgc-pp{font-weight:800}"
++"html body .pgc .pgc-pp s.pgc-was{margin-inline-start:8px;font-size:.82em;font-weight:600;color:#9A8B7C!important;text-decoration:line-through}"
 +"html body .pgc .pgc-sec{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:22px 0 2px;padding-bottom:10px;border-bottom:2px solid #E3D6C3;font-size:22px;font-weight:800;color:#5B4636!important}html body .pgc .pgc-sec:first-child{margin-top:0}"
 +".pgc-sec small{font-size:13px;font-weight:700;color:#A0643A;background:#FFFFFF;border:1px solid #E3D6C3;border-radius:99px;padding:1px 10px}";
 (function(){
@@ -1974,7 +1975,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
   countFor=function(c){return gridItems(c).length};
   function card(x){
     var c=x.c,p=x.p;
-    return '<article class="pgc-c pgc-pr" data-k="'+c[0]+'"><div class="pgc-im"><img class="pgx-img" alt="'+esc(p[0])+'" loading="lazy" src="'+esc(p[2])+'"><span class="pgc-bd">'+c[2]+'</span></div><div class="pgc-b"><h3>'+esc(p[0])+'</h3><p class="pgc-pp">'+(p[1]?(c[0]==='roll'&&!/ثري دي/.test(p[0])?'من ':'')+p[1]+' ر.س':'السعر عند الطلب')+'</p>'
+    return '<article class="pgc-c pgc-pr" data-k="'+c[0]+'"><div class="pgc-im"><img class="pgx-img" alt="'+esc(p[0])+'" loading="lazy" src="'+esc(p[2])+'"><span class="pgc-bd">'+c[2]+'</span></div><div class="pgc-b"><h3>'+esc(p[0])+'</h3><p class="pgc-pp">'+(p[1]?(c[0]==='roll'&&!/ثري دي/.test(p[0])?'من ':'')+p[1]+' ر.س':'السعر عند الطلب')+(/ثري دي/.test(p[0])?' <s class="pgc-was">120 ر.س</s>':'')+'</p>'
       +(p[3]?'<button type="button" class="pgc-btn" data-add="'+p[3].split('/p').pop()+'">أضف للسلة</button><a class="pgc-btn pgc-view" href="'+esc(p[3])+'">عرض المنتج</a>':'<a class="pgc-btn" href="https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي أستفسر عن '+p[0])+'" target="_blank" rel="noopener">استفسر واتساب</a>')+'</div></article>'}
   /* كل تصنيف قسم بعنوانه تحت الثاني */
   function secKey(x){return x.k==='p'?x.c[0]:CTYPES.filter(function(t){return t[1]===x.t})[0][0]}
