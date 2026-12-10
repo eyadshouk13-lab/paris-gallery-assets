@@ -2046,11 +2046,11 @@ var SHOPX={tieback:[
  ["مربط ستارة - موديل 24", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-24.jpg", ""],
  ["مربط ستارة - موديل 25", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-25.jpg", ""]],
 holders:[
- ["مساكة كريستال - نحاسي أحمر", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-01.jpg", ""],
- ["مساكة كريستال - برونزي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-02.jpg", ""],
- ["مساكة كريستال - ذهبي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-03.jpg", ""],
- ["مساكة كريستال - فضي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-04.jpg", ""],
- ["مساكة كريستال - كل الألوان", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-05.jpg", ""],
+ ["مساكة كريستال - نحاسي أحمر", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-01.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
+ ["مساكة كريستال - برونزي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-02.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
+ ["مساكة كريستال - ذهبي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-03.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
+ ["مساكة كريستال - فضي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-04.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
+ ["مساكة كريستال - كل الألوان", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-05.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
  ["مساكة خطاف - فضي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-06.jpg", ""],
  ["مساكة خطاف - ذهبي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-07.jpg", ""]]};
 SHOP.rods=[
