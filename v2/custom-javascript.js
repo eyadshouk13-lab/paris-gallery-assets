@@ -2050,9 +2050,8 @@ holders:[
  ["مساكة كريستال - برونزي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-02.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
  ["مساكة كريستال - ذهبي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-03.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
  ["مساكة كريستال - فضي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-04.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
- ["مساكة كريستال - كل الألوان", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-05.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"],
- ["مساكة خطاف - فضي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-06.jpg", ""],
- ["مساكة خطاف - ذهبي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-07.jpg", ""]]};
+ ["مساكة خطاف - فضي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-06.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A9-%D8%AE%D8%B7%D8%A7%D9%81/p1599934073"],
+ ["مساكة خطاف - ذهبي", 25, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-07.jpg", "https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A9-%D8%AE%D8%B7%D8%A7%D9%81/p1599934073"]]};
 SHOP.rods=[
  ["سيخ مزدوج - فضي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-01.jpg", ""],
  ["سيخ مزدوج - نيكل", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-02.jpg", ""],
