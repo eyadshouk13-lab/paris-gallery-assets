@@ -1965,7 +1965,50 @@ var SHOP={"roll":[["ستارة رول سادة",50,"https://cdn.salla.sa/nrlOE/8
  ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/dwKpdp4zi3PIBbik3pMsm0dLRSih9wTsjLf4Rlmx.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p574597090"],
  ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/NW1ObPzbBS0u599vE8sPuWRSFKZoN56g3R3KfapF.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p775240903"]],"holders":[["مساكات ستائر",25,"https://cdn.salla.sa/nrlOE/lkqy6WLM27kfEkdMlsOrzSvJIKEPa2YJ3rDZBTmO.jpg","https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"]],"tape":[["شريط امريكي",40,"https://cdn.salla.sa/nrlOE/se6doGumfR6rurl8Naml8o3E1rjwaa8OHLAFWm8d.jpg","https://paris-sa.com/ar/%D8%B4%D8%B1%D9%8A%D8%B7-%D8%A7%D9%85%D8%B1%D9%8A%D9%83%D9%8A/p681612157"]],"rings":[["حلقات الستائر",0,"https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@ca3934c/v2/acc/rings.jpg",""]]};
 /* التصنيفات بالترتيب المطلوب: الرول بعد اللنن، وكل إكسسوار في تصنيفه. ما فيه منتجات تطريز، فما له تصنيف */
-var SCAT=[['roll','ستائر الرول','ستارة رول'],['tieback','مربط الستائر','مربط'],['holders','مسّاكات الستائر','مسّاكات'],['tape','شريط الستائر','شريط'],['rings','حلقات الستائر','حلقات']];
+var SCAT=[['roll','ستائر الرول','ستارة رول'],['tieback','مربط الستائر','مربط'],['holders','مسّاكات الستائر','مسّاكات'],['tape','شريط الستائر','شريط'],['rings','حلقات الستائر','حلقات'],['trees','أشجار الزينة','أشجار']];
+/* أشجار الزينة: تصنيف مستقل (مو إكسسوار) */
+SHOP.trees=[
+ ["شجر زينة", 117, "https://cdn.salla.sa/nrlOE/0Pse2vvTTkxn8LjQgaC5DAKAo31Zc6djNYFfDDGK.jpg", "https://paris-sa.com/ar/شجر-زينة/p1416357168"],
+ ["شجر زينة", 167, "https://cdn.salla.sa/nrlOE/ZiLsXUVpiumpPjXWcJyVwFG6n8sq2YqBmch7dqAw.jpg", "https://paris-sa.com/ar/شجر-زينة/p9941197"],
+ ["شجر زينة", 137, "https://cdn.salla.sa/nrlOE/8kSdGQceFOQo6gOdanhmKD7Wxdna0gNhD0kqBUyw.jpg", "https://paris-sa.com/ar/شجر-زينة/p1547501757"],
+ ["شجر زينة", 122, "https://cdn.salla.sa/nrlOE/fWU1VfnrlDhYK39V8Ur532wItYTb9HpUF7E46okQ.jpg", "https://paris-sa.com/ar/شجر-زينة/p484625785"],
+ ["شجر زينة", 92, "https://cdn.salla.sa/nrlOE/vgw8YMB8WTEu0gPLTIZ30wo4I2Ua2Q7WOGRVwyNn.jpg", "https://paris-sa.com/ar/شجر-زينة/p1040045863"],
+ ["شجر زينة", 137, "https://cdn.salla.sa/nrlOE/aMjjV31Ms1KtSBpZYGMzis7nKzKbNswTjRoBAloO.jpg", "https://paris-sa.com/ar/شجر-زينة/p1702466690"],
+ ["شجر زينة", 87, "https://cdn.salla.sa/nrlOE/LzdFoabH2KqpbZwWxEAJB9u6zt8GbshTHYrfjuJg.jpg", "https://paris-sa.com/ar/شجر-زينة/p1927784807"],
+ ["شجر زينة", 127, "https://cdn.salla.sa/nrlOE/yWXow8oahr1ROMAD241uDPDH1xU6hP3Pr2oT1jU7.jpg", "https://paris-sa.com/ar/شجر-زينة/p1080299321"],
+ ["شجر زينة", 127, "https://cdn.salla.sa/nrlOE/9p1fuz4DKkHXYK5hiyt4YpXZt873lpjQCpSEUCen.jpg", "https://paris-sa.com/ar/شجر-زينة/p752028103"],
+ ["شجر زينة", 52, "https://cdn.salla.sa/nrlOE/4CISwxiL6WW2oQvhZRB3yIvSNAWXX2cyoGw2UTYe.jpg", "https://paris-sa.com/ar/شجر-زينة/p498328764"],
+ ["شجر زينة", 52, "https://cdn.salla.sa/nrlOE/huaPq8od45IjGxVLOyEI52wZQS2cGCkwNFJLNh07.jpg", "https://paris-sa.com/ar/شجر-زينة/p1382064504"],
+ ["شجر زينة", 83, "https://cdn.salla.sa/nrlOE/VZo8ykR7F1yxF78VKmPZfayFEm2HeAdQ9GulU4ZO.jpg", "https://paris-sa.com/ar/شجر-زينة/p912672307"],
+ ["شجر زينة", 97, "https://cdn.salla.sa/nrlOE/noobRWbcVlBaSeUywrUU4AchlssJzNfDkfXWC7gC.jpg", "https://paris-sa.com/ar/شجر-زينة/p230066592"],
+ ["شجر زينة", 127, "https://cdn.salla.sa/nrlOE/GHYmOH0Lk9dIYBxtL3ljwQUOhiIBBTZQY4ndJRwu.jpg", "https://paris-sa.com/ar/شجر-زينة/p1250906022"],
+ ["شجر زينة", 58, "https://cdn.salla.sa/nrlOE/09AlrQZgl4v85JVrA64OFoeSbMgWHeIfoDRQzVkV.jpg", "https://paris-sa.com/ar/شجر-زينة/p518840980"],
+ ["شجر زينة", 109, "https://cdn.salla.sa/nrlOE/hPAVZpYDIkMSM43PTPsy7uePiias5AaDE7lwjMnC.jpg", "https://paris-sa.com/ar/شجر-زينة/p376741249"],
+ ["شجر زينة", 97, "https://cdn.salla.sa/nrlOE/21Uwr5g9Z6ubumrP5xYZuRKtvoxN0EgKO6YrDQVG.jpg", "https://paris-sa.com/ar/شجر-زينة/p1873299759"],
+ ["شجر زينة", 33, "https://cdn.salla.sa/nrlOE/76POqn7mov3WysCDszwrRWBnwjF7yQ0ZwgzmtVYN.jpg", "https://paris-sa.com/ar/شجر-زينة/p1981410348"],
+ ["شجر زينة", 66, "https://cdn.salla.sa/nrlOE/hthK03eC07iTaWX8Wff4BSnzpXN4X41yzdLzfYUr.jpg", "https://paris-sa.com/ar/شجر-زينة/p624598406"],
+ ["شجر زينة", 93, "https://cdn.salla.sa/nrlOE/Z1xPLhdqoM5u1eiV06Pob7S5ameegbDtVzBp7t8m.jpg", "https://paris-sa.com/ar/شجر-زينة/p1004883255"],
+ ["شجر زينة", 63, "https://cdn.salla.sa/nrlOE/28TQUYsITRnlIMCTA1PZzTGBx3nCiulyOm7qOs2E.jpg", "https://paris-sa.com/ar/شجر-زينة/p2000990779"],
+ ["شجر زينة", 103, "https://cdn.salla.sa/nrlOE/KOkWyNh3pl0dUQDZIiX6IPsThPy5wSuGc67Ns0Ew.jpg", "https://paris-sa.com/ar/شجر-زينة/p127810649"],
+ ["شجر زينة", 75, "https://cdn.salla.sa/nrlOE/0PxU6cU8ukLE30pAJu2y0TCpPOvDeb1pwkgQhfpn.jpg", "https://paris-sa.com/ar/شجر-زينة/p235921246"],
+ ["شجر زينة", 45, "https://cdn.salla.sa/nrlOE/555oCAEqrJkt6cdn9wA7suSI64omjB3FTDSjJIcl.jpg", "https://paris-sa.com/ar/شجر-زينة/p1183994706"],
+ ["شجر زينة", 33, "https://cdn.salla.sa/nrlOE/kP0d3Kq8e7d1fjUhTVqmIiO9isTCZU0yrSMEtrnz.jpg", "https://paris-sa.com/ar/شجر-زينة/p336644468"],
+ ["شجر زينة", 117, "https://cdn.salla.sa/nrlOE/mmEo4gizFI3eLC0BwFBWdzaOkB4ULJj1ku4T9usm.jpg", "https://paris-sa.com/ar/شجر-زينة/p1726116464"],
+ ["شجر زينة", 150, "https://cdn.salla.sa/nrlOE/QN8cHkbR0ntFh2N5VcFbk6Fde6IruqtTp5IInP7k.jpg", "https://paris-sa.com/ar/شجر-زينة/p193792182"],
+ ["شجر زينة", 159, "https://cdn.salla.sa/nrlOE/PBO5GaR7o2cpZJndHPl1NFvMQL5hJfnJ7LCAXh7n.jpg", "https://paris-sa.com/ar/شجر-زينة/p966846901"],
+ ["شجر زينة", 162.4, "https://cdn.salla.sa/nrlOE/2lymRn51NTCuOVJcJ1tojuuPVsY2nJ1z31wlF81P.jpg", "https://paris-sa.com/ar/شجر-زينة/p1769774855"],
+ ["شجر زينة", 103, "https://cdn.salla.sa/nrlOE/U83Cuafb61hTexe13OtrHcDcPUzKH5Is2acWeD54.jpg", "https://paris-sa.com/ar/شجر-زينة/p1588303679"],
+ ["شجر زينة", 103, "https://cdn.salla.sa/nrlOE/LPkZta54U6uu27MyLOLyTmhzJzBvhWzn89C0pFQI.jpg", "https://paris-sa.com/ar/شجر-زينة/p107835685"],
+ ["شجر زينة", 73, "https://cdn.salla.sa/nrlOE/112qFtJxoiL8zzYweNyp2IbxPETYxR5UiRs2ofsK.jpg", "https://paris-sa.com/ar/شجر-زينة/p739948420"],
+ ["شجر زينة", 49, "https://cdn.salla.sa/nrlOE/yK0fKnW1RhoRbKtshtSB5oE4iq7Du58PQYLKVXbw.jpg", "https://paris-sa.com/ar/شجر-زينة/p528887960"],
+ ["شجر زينة", 33, "https://cdn.salla.sa/nrlOE/uOoOSCW3gATueYitxLaQrB5orQRAunvwG0t0V0Jx.jpg", "https://paris-sa.com/ar/شجر-زينة/p1303974303"],
+ ["شجر زينة", 63, "https://cdn.salla.sa/nrlOE/M3sx1Rwyx8K0wJwgTncCjXkaKKEWsCaGcq2okjoO.jpg", "https://paris-sa.com/ar/شجر-زينة/p569889693"],
+ ["شجر زينة", 116, "https://cdn.salla.sa/nrlOE/seezhI2yYgkIEnn7YZqZcysGSyxzJM0M9ImYlcr9.jpg", "https://paris-sa.com/ar/شجر-زينة/p1412084892"],
+ ["شجر زينة", 125, "https://cdn.salla.sa/nrlOE/l6UwrJdCTdYnvITmcKlW4AgrI90lp5QDkuYQSJwH.jpg", "https://paris-sa.com/ar/شجر-زينة/p2131183857"],
+ ["شجر زينة", 116, "https://cdn.salla.sa/nrlOE/V1M5tFJ1Ao8DfrWCEKHLRdVyIa4RkXaEgN1xvl5c.jpg", "https://paris-sa.com/ar/شجر-زينة/p758786544"],
+ ["شجر زينة", 69, "https://cdn.salla.sa/nrlOE/ZwfAco0yTRMNSWs7CFtVPislaoEBz6FuB2NnD701.jpg", "https://paris-sa.com/ar/شجر-زينة/p814450427"],
+ ["شجر زينة", 125, "https://cdn.salla.sa/nrlOE/8n90cpJgVn2ELM2lf1aMbEVmJpw06lgNJabkSTut.jpg", "https://paris-sa.com/ar/شجر-زينة/p1300728588"],
+ ["شجر زينة", 129, "https://cdn.salla.sa/nrlOE/YrzkQHK7DekUywvSsfc20IH5pcmW7zT0edAyR3y1.jpg", "https://paris-sa.com/ar/شجر-زينة/p828375816"]];
 var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff!important}"
 +"html body .pgc .pgc-c.pgc-pr .pgc-im img{width:100%;height:100%;object-fit:contain;object-position:center}"
 +"html body .pgc .pgc-c.pgc-pr[data-k=rings] .pgc-im img,html body .pgc .pgc-c.pgc-pr[data-k=tieback] .pgc-im img{object-fit:cover}"
@@ -1980,7 +2023,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
   function isShop(k){return !!SHOP[k]}
   var _gi=gridItems;gridItems=function(cc){
     var L=cc==='all'||CTYPES.some(function(t){return t[0]===cc})?_gi(cc).filter(function(x){return x.k==='m'}):[];
-    SCAT.forEach(function(c){if(cc==='all'||cc===c[0]||(cc==='acc'&&c[0]!=='roll'))SHOP[c[0]].forEach(function(p){L.push({k:'p',c:c,p:p})})});
+    SCAT.forEach(function(c){if(cc==='all'||cc===c[0]||(cc==='acc'&&c[0]!=='roll'&&c[0]!=='trees'))SHOP[c[0]].forEach(function(p){L.push({k:'p',c:c,p:p})})});
     return L};
   countFor=function(c){return gridItems(c).length};
   function card(x){
@@ -2012,7 +2055,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
   /* بطاقات الإكسسوارات في الرئيسية تفتح تصنيفها مباشرة */
   window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pgac-c[data-pg-cat],a[data-pg-cat]');if(!a)return;var k=a.dataset.pgCat;if(k!=='accessories'&&!SHOP[k])return;e.preventDefault();e.stopPropagation();openCat(k==='accessories'?'acc':k)},true);
   SR_TYPES.push(['roll','ستائر الرول','عملية وتتحكم بالضوء']);
-  SCAT.slice(1).forEach(function(c){SR_TYPES.push([c[0],c[1],'إكسسوار'])});
+  SCAT.slice(1).forEach(function(c){SR_TYPES.push([c[0],c[1],c[0]==='trees'?'ديكور':'إكسسوار'])});
   /* صور منتجاتنا في خطوة الإكسسوارات بالمصمّم */
   IMG['acc:مربط']=SHOP.tieback[0][2];IMG['acc:مسّاكات']=SHOP.holders[0][2];
 })();
