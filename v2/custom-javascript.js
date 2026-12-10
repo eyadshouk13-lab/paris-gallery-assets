@@ -347,7 +347,7 @@ function bind(){
     else if(k==='prev'){history.back()}
     else if(k==='home'){home()}
     else if(k==='reset'){S=fresh();save();go('type')}
-    else if(k==='visitm'){var w=cw();w.measure=w.measure==='visit'?'':'visit';if(w.measure==='visit'){w.w='';w.h=''}save();render()}
+    else if(k==='visitm'){var w=cw();w.measure='visit';w.w='';w.h='';S.path='visit';save();go('general')}
     else if(k==='geo'){if(!navigator.geolocation){err('المتصفح ما يدعم تحديد الموقع');return}a.textContent='جاري التحديد...';navigator.geolocation.getCurrentPosition(function(p){S.map='https://maps.google.com/?q='+p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);save();render()},function(){a.textContent='حدّد موقعي';err('ما قدرنا نحدد موقعك، الصق رابط الموقع يدويًا')})}
   });
   root.addEventListener('input',function(e){
