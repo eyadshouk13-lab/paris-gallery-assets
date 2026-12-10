@@ -2322,7 +2322,7 @@ var SCCSS=""
   document.head.appendChild(s);
 })();
 
-/* الإكسسوارات: «مربط» و«مسّاكات» يفتحون قائمة الموديلات، وبعد الاختيار ينتقل لمقاسات الشباك */
+/* الإكسسوارات: «مربط» و«مسّاكات» يفتحون قائمة الموديلات، وبعد الاختيار يرجع لخطوة الإكسسوارات (يختار ثاني أو يضغط التالي) */
 (function(){
   var MAP={'مربط':'tieback','مسّاكات':'holders'};
   var css=document.createElement('style');css.id='pgap-css';
@@ -2360,7 +2360,7 @@ var SCCSS=""
     var b=e.target.closest('[data-apk]');if(!b)return;
     var v=m.dataset.v,i=+b.dataset.apk,p=SHOP[MAP[v]][i],w=cw();
     w.accP=w.accP||{};w.accP[v]={i:i,n:p[0]+' '+(i+1),p:p[1],img:p[2],id:(p[3]||'').split('/p').pop()};
-    if(w.acc.indexOf(v)<0)w.acc.push(v);T.accNone=false;save();close();go('measure')});
+    if(w.acc.indexOf(v)<0)w.acc.push(v);T.accNone=false;save();close();render()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 
   /* اسم الموديل المختار تحت الكرت */
