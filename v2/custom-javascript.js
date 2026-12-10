@@ -149,6 +149,7 @@ function valid(k){
   if(k==='more')return T.more?'':'اختر نعم أو لا';
   if(k==='install')return w.install?'':'اختر طريقة التركيب';
   if(k==='head')return w.head?'':'اختر شكل التفصيل';
+  if(k==='measure'&&w.measure!=='visit'&&+w.h>MAXH)return 'أقصى ارتفاع '+MAXH+' سم. إذا تبغى أكثر تواصل معنا عبر الواتساب';
   if(k==='measure')return w.measure==='visit'||(+w.w>=30&&+w.h>=30)?'':'اكتب عرض الجدار وارتفاعه بالسنتيمتر عشان تكمل';
   if(k==='windows')return T.win?'':'اختر وحدة من الخيارات';
   if(k==='general'){if(!S.path)return 'اختر كيف تحب تكمل طلبك';if(S.path==='visit'){if(!S.city)return 'اختر مدينتك';if(!S.date)return 'اختر يوم الزيارة';if(!S.slot)return 'اختر وقت الزيارة'}return ''}
@@ -231,7 +232,7 @@ function body(){
   if(cur==='measure'){
     h+='<div class="pgd-meas"><div class="pgd-dia">'+measPic()+'</div><div><div class="pgd-f one">'
      +'<label>عرض الجدار<span class="pgd-unit"><input class="pgd-in" data-w="w" type="number" inputmode="numeric" min="30" placeholder="مثال: 320" value="'+esc(w.measure==='visit'?'':w.w)+'"><em>سم</em></span></label>'
-     +'<label>ارتفاع الجدار<span class="pgd-unit"><input class="pgd-in" data-w="h" type="number" inputmode="numeric" min="30" placeholder="مثال: 280" value="'+esc(w.measure==='visit'?'':w.h)+'"><em>سم</em></span></label></div>'
+     +'<label>ارتفاع الجدار<span class="pgd-unit"><input class="pgd-in" data-w="h" type="number" inputmode="numeric" min="30" placeholder="مثال: 280" value="'+esc(w.measure==='visit'?'':w.h)+'"><em>سم</em></span></label></div>'+overBox(w)
      +'<div class="pgd-howto"><b>طريقة أخذ المقاسات</b><ul><li>العرض: قِس الجدار من طرف لطرف، أو عرض الشباك وزِد 20 سم من كل جهة.</li><li>الارتفاع: من السقف (أو مكان التركيب) لين الأرض.</li><li>استخدم متر حديد، واكتب الأرقام بالسنتيمتر.</li><li>إذا الشباك فيه بروز أو مكيف، اكتبه في الملاحظات.</li></ul></div>'
      +'<button type="button" class="pgd-link" data-a="visitm">'+(w.measure==='visit'?'✓ اخترت: نجيك ونأخذ المقاسات بنفسنا':'ما عندك المقاسات؟ نجيك ونأخذها بنفسنا')+'</button></div></div>';
   }
@@ -351,7 +352,7 @@ function bind(){
   });
   root.addEventListener('input',function(e){
     var t=e.target;
-    if(t.dataset.w){var w=cw();w[t.dataset.w]=t.value.replace(/[^\d.]/g,'');if(w.measure==='visit')w.measure='';w.measure=(w.w||w.h)?'cm':w.measure;var lk=root.querySelector('[data-a=visitm]');if(lk)lk.textContent='ما عندك المقاسات؟ نجيك ونأخذها بنفسنا'}
+    if(t.dataset.w){var w=cw();w[t.dataset.w]=t.value.replace(/[^\d.]/g,'');if(w.measure==='visit')w.measure='';w.measure=(w.w||w.h)?'cm':w.measure;var lk=root.querySelector('[data-a=visitm]');if(lk)lk.textContent='ما عندك المقاسات؟ نجيك ونأخذها بنفسنا';overSync(w)}
     else if(t.dataset.s){S[t.dataset.s]=t.value}
     save();upd();
   });
@@ -362,6 +363,13 @@ function bind(){
   });
 }
 
+/* أقصى ارتفاع للتفصيل أونلاين، وفوقه تواصل واتساب */
+var MAXH=320;
+function overHref(w){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent('السلام عليكم، أبي ستارة بارتفاع أكثر من '+MAXH+' سم. الارتفاع: '+w.h+' سم'+(w.w?'، العرض: '+w.w+' سم':''))}
+function overBox(w){var on=w.measure!=='visit'&&+w.h>MAXH;
+  return '<div class="pgd-over" role="alert"'+(on?'':' hidden')+'><p>إذا تبغى ارتفاع أكثر من '+MAXH+' سم تواصل معنا عبر الواتساب.</p><a href="'+overHref(w)+'" target="_blank" rel="noopener">تواصل واتساب</a></div>'}
+function overSync(w){var b=document.querySelector('.pgd-over');if(!b)return;b.hidden=!(+w.h>MAXH);b.querySelector('a').href=overHref(w)}
+
 /* ===== التنسيق ===== */
 var CSS="#pgd{display:none}html.pgd-on #pgd{display:block}html.pgd-on #main-content>*:not(#pgd){display:none!important}#pg-wizard{display:none!important}"
 +".pgd{--g:#C6A46A;--gd:#A8834A;--gs:#F6EEDD;--cr:#FAF6EE;--ln:#EDE3CF;--ink:#EFE7DB;--tx:#5C5346;direction:rtl;color:var(--tx);background:#fff;padding-bottom:120px;font-family:'Almarai',sans-serif;line-height:1.8}"
@@ -370,6 +378,7 @@ var CSS="#pgd{display:none}html.pgd-on #pgd{display:block}html.pgd-on #main-cont
 +".pgd-w{max-width:1180px;margin:0 auto;padding:0 18px}"
 +".pgd-hero{background:linear-gradient(180deg,#FAF6EE,#fff);border-bottom:1px solid var(--ln);padding:40px 0 28px;text-align:center}"
 +".pgd-hero h1{font-size:clamp(34px,5vw,50px);margin:0 0 4px;line-height:1.3}.pgd-hero h1 span{color:var(--gd)}.pgd-hero p{margin:0 0 18px}"
++".pgd-over{margin-top:12px;border:1px solid #E3D6C3;background:#FFF8EE;border-radius:14px;padding:14px 16px;text-align:center}.pgd-over[hidden]{display:none}.pgd-over p{margin:0 0 10px;font-weight:700;color:#5B4636}html body .pgd .pgd-over a{display:inline-block;background:#1F8F4E;color:#fff!important;border-radius:999px;padding:10px 26px;font-weight:800;text-decoration:none}"
 +".pgd-hb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}"
 +".pgd-hb button{background:#fff;border:1px solid var(--ln);color:var(--ink);border-radius:999px;padding:9px 20px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}.pgd-hb button:hover{border-color:var(--g)}"
 +".pgd-hero small{display:inline-block;background:var(--gs);color:var(--gd);border-radius:999px;padding:6px 14px;font-size:12.5px}"
