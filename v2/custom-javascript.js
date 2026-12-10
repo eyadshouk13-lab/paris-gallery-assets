@@ -743,7 +743,7 @@ function extras(){
 /* ===== صور حقيقية + صفحة الكتالوج + شريط الثقة ===== */
 function U(id,w){return 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+(w||800)+'&q=72'}
 var PH={bo:'photo-1539208175673-6b9149754096',sh:'photo-1758974775331-c5400bbef625',li:'photo-1757382603619-7682803cfc5d',hero:'photo-1759328257280-28bdb3050be3',tie:'photo-1763718869063-41678d34069d',tas:'photo-1763718094072-239b21e9dc20',hold:'photo-1688489307301-f6e3b15e01bd'};
-HIMG['بلاك أوت']='https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@4e4933c/v2/cards/blackout.jpg';HIMG['شفافة']=U(PH.sh,800);HIMG['لنن']=U(PH.li,800);
+HIMG['بلاك أوت']='https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@7abb9f2/v2/cards/blackout-room.jpg';HIMG['شفافة']=U(PH.sh,800);HIMG['لنن']=U(PH.li,800);
 var CTYPES=[['bo','بلاك أوت'],['sh','شفافة'],['li','لنن']];
 var CATS=[['all','الكل'],['bo','ستائر بلاك أوت'],['sh','ستائر شفافة'],['li','ستائر لنن'],['acc','الإكسسوارات']];
 var ICO={roll:'<rect x="3" y="3" width="18" height="4" rx="2"/><path d="M5 7v12h14V7"/>',embroidery:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',rings:'<circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/>',tape:'<path d="M3 9h18M3 15h18"/><path d="M7 9v6M12 9v6M17 9v6"/>'};
