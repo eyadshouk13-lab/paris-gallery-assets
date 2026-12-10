@@ -1974,7 +1974,7 @@ var SHOP={"roll":[["ستارة رول سادة",50,"https://cdn.salla.sa/nrlOE/8
  ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/dwKpdp4zi3PIBbik3pMsm0dLRSih9wTsjLf4Rlmx.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p574597090"],
  ["مربط ستارة",15,"https://cdn.salla.sa/nrlOE/NW1ObPzbBS0u599vE8sPuWRSFKZoN56g3R3KfapF.jpg","https://paris-sa.com/ar/%D9%85%D8%B1%D8%A8%D8%B7-%D8%B3%D8%AA%D8%A7%D8%B1%D8%A9/p775240903"]],"holders":[["مساكات ستائر",25,"https://cdn.salla.sa/nrlOE/lkqy6WLM27kfEkdMlsOrzSvJIKEPa2YJ3rDZBTmO.jpg","https://paris-sa.com/ar/%D9%85%D8%B3%D8%A7%D9%83%D8%A7%D8%AA-%D8%B3%D8%AA%D8%A7%D8%A6%D8%B1/p2124703010"]],"tape":[["شريط امريكي",40,"https://cdn.salla.sa/nrlOE/se6doGumfR6rurl8Naml8o3E1rjwaa8OHLAFWm8d.jpg","https://paris-sa.com/ar/%D8%B4%D8%B1%D9%8A%D8%B7-%D8%A7%D9%85%D8%B1%D9%8A%D9%83%D9%8A/p681612157"]],"rings":[["حلقات الستائر",0,"https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@ca3934c/v2/acc/rings.jpg",""]]};
 /* التصنيفات بالترتيب المطلوب: الرول بعد اللنن، وكل إكسسوار في تصنيفه. ما فيه منتجات تطريز، فما له تصنيف */
-var SCAT=[['roll','ستائر الرول','ستارة رول'],['tieback','مربط الستائر','مربط'],['holders','مسّاكات الستائر','مسّاكات'],['tape','شريط الستائر','شريط'],['rings','حلقات الستائر','حلقات'],['trees','أشجار الزينة','أشجار']];
+var SCAT=[['roll','ستائر الرول','ستارة رول'],['tieback','مربط الستائر','مربط'],['holders','مسّاكات الستائر','مسّاكات'],['tape','شريط الستائر','شريط'],['rings','حلقات الستائر','حلقات'],['rods','سيخ الستائر','سيخ'],['ready','ستائر شفافة جاهزة','شفافة جاهزة'],['trees','أشجار الزينة','أشجار']];
 /* أشجار الزينة: تصنيف مستقل (مو إكسسوار) */
 SHOP.trees=[
  ["شجر زينة", 117, "https://cdn.salla.sa/nrlOE/0Pse2vvTTkxn8LjQgaC5DAKAo31Zc6djNYFfDDGK.jpg", "https://paris-sa.com/ar/شجر-زينة/p1416357168"],
@@ -2018,6 +2018,59 @@ SHOP.trees=[
  ["شجر زينة", 69, "https://cdn.salla.sa/nrlOE/ZwfAco0yTRMNSWs7CFtVPislaoEBz6FuB2NnD701.jpg", "https://paris-sa.com/ar/شجر-زينة/p814450427"],
  ["شجر زينة", 125, "https://cdn.salla.sa/nrlOE/8n90cpJgVn2ELM2lf1aMbEVmJpw06lgNJabkSTut.jpg", "https://paris-sa.com/ar/شجر-زينة/p1300728588"],
  ["شجر زينة", 129, "https://cdn.salla.sa/nrlOE/YrzkQHK7DekUywvSsfc20IH5pcmW7zT0edAyR3y1.jpg", "https://paris-sa.com/ar/شجر-زينة/p828375816"]];
+/* صور إضافية بدون منتج في سلة: تظهر في الكتالوج بس (السعر عند الطلب + واتساب)، وما تدخل في المصمّم */
+var SHOPX={tieback:[
+ ["مربط ستارة - موديل 1", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-01.jpg", ""],
+ ["مربط ستارة - موديل 2", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-02.jpg", ""],
+ ["مربط ستارة - موديل 3", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-03.jpg", ""],
+ ["مربط ستارة - موديل 4", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-04.jpg", ""],
+ ["مربط ستارة - موديل 5", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-05.jpg", ""],
+ ["مربط ستارة - موديل 6", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-06.jpg", ""],
+ ["مربط ستارة - موديل 7", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-07.jpg", ""],
+ ["مربط ستارة - موديل 8", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-08.jpg", ""],
+ ["مربط ستارة - موديل 9", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-09.jpg", ""],
+ ["مربط ستارة - موديل 10", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-10.jpg", ""],
+ ["مربط ستارة - موديل 11", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-11.jpg", ""],
+ ["مربط ستارة - موديل 12", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-12.jpg", ""],
+ ["مربط ستارة - موديل 13", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-13.jpg", ""],
+ ["مربط ستارة - موديل 14", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-14.jpg", ""],
+ ["مربط ستارة - موديل 15", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-15.jpg", ""],
+ ["مربط ستارة - موديل 16", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-16.jpg", ""],
+ ["مربط ستارة - موديل 17", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-17.jpg", ""],
+ ["مربط ستارة - موديل 18", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-18.jpg", ""],
+ ["مربط ستارة - موديل 19", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-19.jpg", ""],
+ ["مربط ستارة - موديل 20", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-20.jpg", ""],
+ ["مربط ستارة - موديل 21", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-21.jpg", ""],
+ ["مربط ستارة - موديل 22", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-22.jpg", ""],
+ ["مربط ستارة - موديل 23", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-23.jpg", ""],
+ ["مربط ستارة - موديل 24", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-24.jpg", ""],
+ ["مربط ستارة - موديل 25", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/tieback-25.jpg", ""]],
+holders:[
+ ["مساكة كريستال - نحاسي أحمر", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-01.jpg", ""],
+ ["مساكة كريستال - برونزي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-02.jpg", ""],
+ ["مساكة كريستال - ذهبي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-03.jpg", ""],
+ ["مساكة كريستال - فضي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-04.jpg", ""],
+ ["مساكة كريستال - كل الألوان", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-05.jpg", ""],
+ ["مساكة خطاف - فضي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-06.jpg", ""],
+ ["مساكة خطاف - ذهبي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/holders-07.jpg", ""]]};
+SHOP.rods=[
+ ["سيخ مزدوج - فضي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-01.jpg", ""],
+ ["سيخ مزدوج - نيكل", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-02.jpg", ""],
+ ["سيخ مزدوج - ذهبي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-03.jpg", ""],
+ ["سيخ مزدوج - أسود", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-04.jpg", ""],
+ ["سيخ مفرد - فضي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-05.jpg", ""],
+ ["سيخ مفرد - نيكل", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-06.jpg", ""],
+ ["سيخ مفرد - ذهبي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-07.jpg", ""],
+ ["سيخ مفرد - أسود", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/rods-08.jpg", ""]];
+SHOP.ready=[
+ ["ستارة شفافة جاهزة - وردي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-01.jpg", ""],
+ ["ستارة شفافة جاهزة - عنابي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-02.jpg", ""],
+ ["ستارة شفافة جاهزة - كريمي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-03.jpg", ""],
+ ["ستارة شفافة جاهزة - أسود", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-04.jpg", ""],
+ ["ستارة شفافة جاهزة - رمادي", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-05.jpg", ""],
+ ["ستارة شفافة جاهزة - بيج", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-06.jpg", ""],
+ ["ستارة شفافة جاهزة - رمادي بحلقات", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-07.jpg", ""],
+ ["ستارة شفافة جاهزة - أبيض", 0, "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/paris-gallery-assets@82f60e5/v2/shop/ready-08.jpg", ""]];
 var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff!important}"
 +"html body .pgc .pgc-c.pgc-pr .pgc-im img{width:100%;height:100%;object-fit:contain;object-position:center}"
 +"html body .pgc .pgc-c.pgc-pr[data-k=rings] .pgc-im img,html body .pgc .pgc-c.pgc-pr[data-k=tieback] .pgc-im img{object-fit:cover}"
@@ -2032,7 +2085,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
   function isShop(k){return !!SHOP[k]}
   var _gi=gridItems;gridItems=function(cc){
     var L=cc==='all'||CTYPES.some(function(t){return t[0]===cc})?_gi(cc).filter(function(x){return x.k==='m'}):[];
-    SCAT.forEach(function(c){if(cc==='all'||cc===c[0]||(cc==='acc'&&c[0]!=='roll'&&c[0]!=='trees'))SHOP[c[0]].forEach(function(p){L.push({k:'p',c:c,p:p})})});
+    SCAT.forEach(function(c){if(cc==='all'||cc===c[0]||(cc==='acc'&&c[0]!=='roll'&&c[0]!=='trees'&&c[0]!=='ready'))SHOP[c[0]].concat(SHOPX[c[0]]||[]).forEach(function(p){L.push({k:'p',c:c,p:p})})});
     return L};
   countFor=function(c){return gridItems(c).length};
   function card(x){
@@ -2064,7 +2117,7 @@ var SHCSS="html body .pgc .pgc-c.pgc-pr .pgc-im{aspect-ratio:1/1;background:#fff
   /* بطاقات الإكسسوارات في الرئيسية تفتح تصنيفها مباشرة */
   window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.pgac-c[data-pg-cat],a[data-pg-cat]');if(!a)return;var k=a.dataset.pgCat;if(k!=='accessories'&&!SHOP[k])return;e.preventDefault();e.stopPropagation();openCat(k==='accessories'?'acc':k)},true);
   SR_TYPES.push(['roll','ستائر الرول','عملية وتتحكم بالضوء']);
-  SCAT.slice(1).forEach(function(c){SR_TYPES.push([c[0],c[1],c[0]==='trees'?'ديكور':'إكسسوار'])});
+  SCAT.slice(1).forEach(function(c){SR_TYPES.push([c[0],c[1],c[0]==='trees'?'ديكور':c[0]==='ready'?'ستائر':'إكسسوار'])});
   /* صور منتجاتنا في خطوة الإكسسوارات بالمصمّم */
   IMG['acc:مربط']=SHOP.tieback[0][2];IMG['acc:مسّاكات']=SHOP.holders[0][2];
 })();
